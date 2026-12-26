@@ -167,6 +167,7 @@ a{color:inherit}
 .feat .en .w.hv,.feat.live .en .w.hv{color:#b9c97a}
 .feat .en .w.on,.feat.live .en .w.on{color:#d8f05a}
 .wave.hx .h{opacity:.35}
+.wave.tx .h{transition:opacity .15s,clip-path .22s cubic-bezier(.2,.7,.2,1)}
 #tapbox{position:fixed;right:12px;bottom:12px;z-index:50;max-width:min(92vw,420px);background:#151310;color:#f3efe9;border:1px solid #d8f05a;border-radius:8px;padding:12px;font:13px/1.45 "DM Mono",ui-monospace,monospace}
 #tapbox button{font:inherit;background:#d8f05a;color:#151310;border:0;border-radius:4px;padding:6px 10px;margin:6px 6px 0 0;cursor:pointer}
 #tapbox pre{white-space:pre-wrap;margin:6px 0 0;max-height:40vh;overflow:auto}
@@ -393,10 +394,15 @@ const durOf=id=>A[id].a.duration||D[id];
 for(const id in A){const v=A[id].views[0];if(!v||!TL[id])continue;
   v.wave.addEventListener('pointermove',e=>{const r=v.wave.getBoundingClientRect();hoverWords(id,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*durOf(id))});
   v.wave.addEventListener('pointerleave',()=>hoverWords(id,null))}
-document.addEventListener('pointerover',e=>{const w=e.target.closest&&e.target.closest('.w');if(!w)return;const p=w.closest('.piece'),id=p&&p.dataset.id;if(!id||!A[id])return;
-  const v=A[id].views[0],f=Math.min(1,+w.dataset.t/durOf(id));v.hov.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';v.wave.classList.add('hx');hoverWords(id,+w.dataset.t)});
-document.addEventListener('pointerout',e=>{const w=e.target.closest&&e.target.closest('.w');if(!w)return;const p=w.closest('.piece'),id=p&&p.dataset.id;if(!id||!A[id])return;
-  A[id].views[0].wave.classList.remove('hx');hoverWords(id,null)});
+// hovering the transcript glides the waveform preview to the matching spot, following the cursor through each word
+let txId=null;
+function txClear(){if(!txId)return;const v=A[txId].views[0];v.wave.classList.remove('hx','tx');hoverWords(txId,null);txId=null}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const ln=e.target.closest&&e.target.closest('.ln');const p=ln&&ln.closest('.piece'),id=p&&p.dataset.id;
+  if(!id||!A[id]||!TL[id]){txClear();return}
+  if(txId&&txId!==id)txClear();const w=e.target.closest('.w');if(!w)return;
+  const r=w.getBoundingClientRect(),s0=+w.dataset.t,e0=+w.dataset.e||s0+0.2,t=s0+(e0-s0)*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  const v=A[id].views[0],f=Math.min(1,t/durOf(id));txId=id;v.wave.classList.add('hx','tx');v.hov.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';hoverWords(id,t)});
+document.addEventListener('pointerleave',txClear);
 document.addEventListener('click',e=>{const l=e.target.closest('.ln');if(!l)return;const p=l.closest('.piece');if(!p||!TL[p.dataset.id])return;const id=p.dataset.id;
   const w=e.target.closest('.w');const t=w?+w.dataset.t:TL[id][+l.dataset.n][0][0];const a=get(id).a;
   const go=()=>{a.currentTime=Math.max(0,t-0.05);render(id);a.play().catch(()=>{})};a.duration?go():(a.preload='auto',a.addEventListener('loadedmetadata',go,{once:true}),a.load())});
