@@ -93,7 +93,7 @@ a{color:inherit}
       <audio controls preload="metadata" src="audio/rio-trailer.mp3"></audio>
       <p class="desc" data-i="fdesc">Launch trailer for RIOTALK, a conversation podcast presented by the cocktail brand RIO. Upbeat and high-energy: the musical arrangement and sound design carry the show's "be real" message and make it feel like part of the brand.</p>
       <p class="desc mine" data-i="mine"><b>My part:</b> sound design and audio production</p>
-      <div class="en"><p class="lab" data-i="lab">Transcript, English translation</p><p data-i="rio">"Real. What is real?<br>Anxious or relaxed, giving up or pushing yourself: none of that is who we really are. In the routine of everyday life, do you still remember your own real moment?<br>Hi, this is RIOTALK, welcome to RIO's cyber living room, a talk podcast about life right now, presented by RIO Cocktail and produced and distributed by JustPod. In each episode a guest shares a real moment from their life. There's no fixed definition of real here, only honest expression. Real, be real: real is the answer you give yourself."</p></div>
+      <div class="en"><p class="lab" data-i="lab">Transcript, English translation</p><p data-i="rio"><span class="ln" data-n="0">"Real. What is real?</span><br><span class="ln" data-n="1">Anxious or relaxed, giving up or pushing yourself: none of that is who we really are.</span> <span class="ln" data-n="2">In the routine of everyday life, do you still remember your own real moment?</span><br><span class="ln" data-n="3">Hi, this is RIOTALK, welcome to RIO's cyber living room,</span> <span class="ln" data-n="4">a talk podcast about life right now, presented by RIO Cocktail and produced and distributed by JustPod.</span> <span class="ln" data-n="5">In each episode a guest shares a real moment from their life.</span> <span class="ln" data-n="6">There's no fixed definition of real here, only honest expression.</span> <span class="ln" data-n="7">Real, be real: real is the answer you give yourself."</span></p></div>
     </article>
   </div>
 </header>
@@ -149,6 +149,14 @@ a{color:inherit}
 .wave:hover .h{opacity:.35}
 .wave .ph{position:absolute;top:-4px;bottom:-4px;left:0;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:0;pointer-events:none}
 .wave .ph.on{opacity:.9}
+.ln{cursor:pointer;border-radius:3px;transition:color .25s,background-color .25s}
+.ln:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tr .ln.cur{color:var(--ink);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.feat .en .ln.cur{color:#fff;background:rgba(216,240,90,.14)}
+#tapbox{position:fixed;right:12px;bottom:12px;z-index:50;max-width:min(92vw,420px);background:#151310;color:#f3efe9;border:1px solid #d8f05a;border-radius:8px;padding:12px;font:13px/1.45 "DM Mono",ui-monospace,monospace}
+#tapbox button{font:inherit;background:#d8f05a;color:#151310;border:0;border-radius:4px;padding:6px 10px;margin:6px 6px 0 0;cursor:pointer}
+#tapbox pre{white-space:pre-wrap;margin:6px 0 0;max-height:40vh;overflow:auto}
+
 .js audio{display:none}
 audio{width:100%}
 </style>
@@ -169,7 +177,7 @@ audio{width:100%}
           <p data-i="tdesc">Suspense-led trailer for an investing show. Atmospheric music and a steadily building sound design add tension to the story, so a message about long-term investing lands as drama rather than a lecture.</p>
           <div class="tr">
           <p class="lab" data-i="lab">Transcript, English translation</p>
-          <p data-i="ttr">"For a market like the US, the decade everyone agrees was its most prosperous ran from the early 1990s to the early 2000s. But what did that golden decade feel like to the people living through it? The Asian financial crisis, the Russian financial crisis, a hedge fund giant collapsing, the Nasdaq bubble bursting. If you lived through it, what you saw was nowhere near as calm as it looks in the rear-view mirror…"</p>
+          <p data-i="ttr"><span class="ln" data-n="0">"For a market like the US, the decade everyone agrees was its most prosperous ran from the early 1990s to the early 2000s.</span> <span class="ln" data-n="1">But what did that golden decade feel like to the people living through it?</span> <span class="ln" data-n="2">The Asian financial crisis, the Russian financial crisis, a hedge fund giant collapsing, the Nasdaq bubble bursting.</span> <span class="ln" data-n="3">If you lived through it, what you saw was nowhere near as calm as it looks in the rear-view mirror…"</span></p>
         </div>
         </div>
       </article>
@@ -184,7 +192,7 @@ audio{width:100%}
           <p data-i="hdesc">Opening for a ten-minute financial news show released before the market opens every trading day. Finance-themed music and tailored sound design give each episode a polished, confident start.</p>
           <div class="tr">
           <p class="lab" data-i="lab">Transcript, English translation</p>
-          <p data-i="htr">"Zhangle Morning Briefing. From Wall Street to Central, before the market opens every trading day, ten minutes of the freshest, hard-hitting financial news."</p>
+          <p data-i="htr"><span class="ln" data-n="0">"Zhangle Morning Briefing.</span> <span class="ln" data-n="1">From Wall Street to Central, before the market opens every trading day, ten minutes of the freshest, hard-hitting financial news."</span></p>
         </div>
         </div>
       </article>
@@ -199,7 +207,7 @@ audio{width:100%}
           <p data-i="sdesc">A clean, polished sound in a corporate-finance register, built so listeners recognise the programme within seconds.</p>
           <div class="tr">
           <p class="lab" data-i="lab">Transcript, English translation</p>
-          <p data-i="str">"This programme is presented by SAIF Finance MBA, produced and distributed by JustPod. Subscribe to keep listening."</p>
+          <p data-i="str"><span class="ln" data-n="0">"This programme is presented by SAIF Finance MBA, produced and distributed by JustPod.</span> <span class="ln" data-n="1">Subscribe to keep listening."</span></p>
         </div>
         </div>
       </article>
@@ -214,7 +222,7 @@ audio{width:100%}
           <p data-i="mdesc">Short and clean, with playful musical touches that give a cross-border shopping brand a younger, recognisable sound.</p>
           <div class="tr">
           <p class="lab" data-i="lab">Transcript, English translation</p>
-          <p data-i="mtr">"This programme is co-produced by Tmall Global Youth Lab and JustPod."</p>
+          <p data-i="mtr"><span class="ln" data-n="0">"This programme is co-produced by Tmall Global Youth Lab and JustPod."</span></p>
         </div>
         </div>
       </article>
@@ -286,7 +294,7 @@ function media(id){const ms=navigator.mediaSession;if(!ms||!window.MediaMetadata
     try{ms.setActionHandler('seekto',d=>{a.currentTime=d.seekTime})}catch(e){}
   }catch(e){}}
 
-function render(id){const {a,views}=A[id];const f=a.duration?Math.min(1,a.currentTime/a.duration):0;
+function render(id){syncLines(id);const {a,views}=A[id];const f=a.duration?Math.min(1,a.currentTime/a.duration):0;
   for(const v of views){if(v.drag!=null)continue;v.fill.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';
     v.ph.style.left=(f*100).toFixed(3)+'%';v.ph.classList.toggle('on',f>0&&f<1);
     v.btn.classList.toggle('on',!a.paused);v.btn.setAttribute('aria-pressed',String(!a.paused));
@@ -319,7 +327,7 @@ document.querySelectorAll('.piece').forEach(p=>{
   rows.forEach((r,i)=>bind(r.dataset.sub||id,r,waves[i]));
 });
 // language and theme controls
-const NL={"lab0": "Transcript", "qnone": "Geen gesproken tekst: alleen muziek en sounddesign.", "ap": "Audioportfolio", "who": "Een selectie trailers en audio-identiteiten uit mijn drie jaar als sounddesigner bij JustPod in Shanghai, een van de toonaangevende Chinese bedrijven in podcasts en digitale audio <span style=\"white-space:nowrap\">(2021 tot 2024).</span>", "lbmail": "E-mail", "fk": "Uitgelicht · Trailer voor een branded podcast · RIO", "fh": "RIOTALK, trailer", "fdesc": "Lanceringstrailer voor RIOTALK, een gesprekspodcast van cocktailmerk RIO. Vrolijk en energiek: het muzikale arrangement en het sounddesign dragen de ‘be real’-boodschap van de show uit en laten die voelen als een deel van het merk.", "mine": "<b>Mijn rol:</b> sounddesign en audioproductie", "lab": "Transcript, Nederlandse vertaling", "rio": "‘Real. Wat is echt?<br>Gespannen of ontspannen, opgeven of doorzetten: niets daarvan is wie we werkelijk zijn. Weet je in de sleur van alledag nog wat jouw eigen real moment was?<br>Hoi, dit is RIOTALK, welkom in de cyberhuiskamer van RIO Cocktail, een gesprekspodcast over het leven van nu, gepresenteerd door RIO Cocktail en geproduceerd en verspreid door JustPod. In elke aflevering deelt een gast een real moment uit zijn of haar leven. Er is hier geen vaste definitie van real, alleen eerlijke expressie. Real, be real: real is het antwoord dat je jezelf geeft.’", "note": "<strong>Alle fragmenten zijn in het Mandarijn.</strong> Bij elk fragment staat een Nederlandse vertaling van de tekst, zodat je kunt meelezen terwijl je luistert naar de muziek, het tempo en hoe het geluid elk merk uitdraagt.", "more": "Meer werk", "lead": "Een spannende financiële trailer, gevolgd door de openingen, geluidslogo's en overgangen die een programma herkenbaar maken nog voordat er een woord is gezegd.", "tk": "Trailer voor een financiële podcast (fragment) · Tianhong Asset Management", "th": "Het gouden decennium, achteraf bekeken", "tdesc": "Spannende trailer voor een beleggingspodcast. Sfeervolle muziek en een geleidelijk opbouwend sounddesign voegen spanning toe aan het verhaal, zodat een boodschap over beleggen op de lange termijn overkomt als drama in plaats van als een les.", "ttr": "‘Voor een markt als de Verenigde Staten loopt het decennium dat algemeen als uitzonderlijk welvarend geldt van begin jaren negentig tot begin jaren 2000. Maar hoe beleefden de mensen die toen leefden dat gouden decennium? De Aziatische financiële crisis, de Russische financiële crisis, een hedgefondsgigant die met veel geraas ten onder ging, het barsten van de Nasdaq-zeepbel. Wie in die tijd leefde, zag lang niet zo’n kalm beeld als wanneer je er nu in de achteruitkijkspiegel naar kijkt…’", "hk": "Opening van een dagelijks nieuwsprogramma · Huatai Securities", "hdesc": "Opening van een financieel nieuwsprogramma van tien minuten dat elke handelsdag vóór de opening van de beurs verschijnt. Muziek met een financieel karakter en sounddesign op maat geven elke aflevering een verzorgde, zelfverzekerde start.", "htr": "‘Zhangle Morning Briefing. Van Wall Street tot Central: elke handelsdag, vóór de beurs opengaat, brengen we je in tien minuten het meest actuele en inhoudelijke financiële nieuws.’", "sk": "Geluidslogo · SAIF Finance MBA, Shanghai Jiao Tong University", "sh": "SAIF Finance MBA, geluidslogo", "sdesc": "Een strak, verzorgd geluid in een zakelijk-financieel register, ontworpen zodat luisteraars het programma binnen enkele seconden herkennen.", "str": "‘Dit programma wordt gepresenteerd door SAIF Finance MBA en geproduceerd en verspreid door JustPod. Abonneer je om te blijven luisteren.’", "mk": "Geluidslogo · Tmall Global (Alibaba)", "mh": "Tmall Global Youth Lab, geluidslogo", "mdesc": "Kort en strak, met speelse muzikale accenten die een grensoverschrijdend winkelplatform een jonger, herkenbaar geluid geven.", "mtr": "‘Dit programma is een coproductie van Tmall Global Youth Lab en JustPod.’", "qk": "Overgangen tussen onderdelen · Gesprekspodcast", "qin": "Begin van de Q&amp;A", "qout": "Einde van de Q&amp;A", "qdesc": "Twee overgangen die het begin en het einde van de Q&amp;A in een programma duidelijk markeren en tegelijk de vrolijke, energieke identiteit van de show behouden.", "foot": "Alle fragmenten zijn bij JustPod gemaakt voor de genoemde opdrachtgevers en worden hier gedeeld als werkvoorbeelden. De Nederlandse vertalingen zijn ter informatie."};
+const NL={"lab0": "Transcript", "qnone": "Geen gesproken tekst: alleen muziek en sounddesign.", "ap": "Audioportfolio", "who": "Een selectie trailers en audio-identiteiten uit mijn drie jaar als sounddesigner bij JustPod in Shanghai, een van de toonaangevende Chinese bedrijven in podcasts en digitale audio <span style=\"white-space:nowrap\">(2021 tot 2024).</span>", "lbmail": "E-mail", "fk": "Uitgelicht · Trailer voor een branded podcast · RIO", "fh": "RIOTALK, trailer", "fdesc": "Lanceringstrailer voor RIOTALK, een gesprekspodcast van cocktailmerk RIO. Vrolijk en energiek: het muzikale arrangement en het sounddesign dragen de ‘be real’-boodschap van de show uit en laten die voelen als een deel van het merk.", "mine": "<b>Mijn rol:</b> sounddesign en audioproductie", "lab": "Transcript, Nederlandse vertaling", "rio": "<span class=\"ln\" data-n=\"0\">‘Real. Wat is echt?</span><br><span class=\"ln\" data-n=\"1\">Gespannen of ontspannen, opgeven of doorzetten: niets daarvan is wie we werkelijk zijn.</span> <span class=\"ln\" data-n=\"2\">Weet je in de sleur van alledag nog wat jouw eigen real moment was?</span><br><span class=\"ln\" data-n=\"3\">Hoi, dit is RIOTALK, welkom in de cyberhuiskamer van RIO Cocktail,</span> <span class=\"ln\" data-n=\"4\">een gesprekspodcast over het leven van nu, gepresenteerd door RIO Cocktail en geproduceerd en verspreid door JustPod.</span> <span class=\"ln\" data-n=\"5\">In elke aflevering deelt een gast een real moment uit zijn of haar leven.</span> <span class=\"ln\" data-n=\"6\">Er is hier geen vaste definitie van real, alleen eerlijke expressie.</span> <span class=\"ln\" data-n=\"7\">Real, be real: real is het antwoord dat je jezelf geeft.’</span>", "note": "<strong>Alle fragmenten zijn in het Mandarijn.</strong> Bij elk fragment staat een Nederlandse vertaling van de tekst, zodat je kunt meelezen terwijl je luistert naar de muziek, het tempo en hoe het geluid elk merk uitdraagt.", "more": "Meer werk", "lead": "Een spannende financiële trailer, gevolgd door de openingen, geluidslogo's en overgangen die een programma herkenbaar maken nog voordat er een woord is gezegd.", "tk": "Trailer voor een financiële podcast (fragment) · Tianhong Asset Management", "th": "Het gouden decennium, achteraf bekeken", "tdesc": "Spannende trailer voor een beleggingspodcast. Sfeervolle muziek en een geleidelijk opbouwend sounddesign voegen spanning toe aan het verhaal, zodat een boodschap over beleggen op de lange termijn overkomt als drama in plaats van als een les.", "ttr": "<span class=\"ln\" data-n=\"0\">‘Voor een markt als de Verenigde Staten loopt het decennium dat algemeen als uitzonderlijk welvarend geldt van begin jaren negentig tot begin jaren 2000.</span> <span class=\"ln\" data-n=\"1\">Maar hoe beleefden de mensen die toen leefden dat gouden decennium?</span> <span class=\"ln\" data-n=\"2\">De Aziatische financiële crisis, de Russische financiële crisis, een hedgefondsgigant die met veel geraas ten onder ging, het barsten van de Nasdaq-zeepbel.</span> <span class=\"ln\" data-n=\"3\">Wie in die tijd leefde, zag lang niet zo’n kalm beeld als wanneer je er nu in de achteruitkijkspiegel naar kijkt…’</span>", "hk": "Opening van een dagelijks nieuwsprogramma · Huatai Securities", "hdesc": "Opening van een financieel nieuwsprogramma van tien minuten dat elke handelsdag vóór de opening van de beurs verschijnt. Muziek met een financieel karakter en sounddesign op maat geven elke aflevering een verzorgde, zelfverzekerde start.", "htr": "<span class=\"ln\" data-n=\"0\">‘Zhangle Morning Briefing.</span> <span class=\"ln\" data-n=\"1\">Van Wall Street tot Central: elke handelsdag, vóór de beurs opengaat, brengen we je in tien minuten het meest actuele en inhoudelijke financiële nieuws.’</span>", "sk": "Geluidslogo · SAIF Finance MBA, Shanghai Jiao Tong University", "sh": "SAIF Finance MBA, geluidslogo", "sdesc": "Een strak, verzorgd geluid in een zakelijk-financieel register, ontworpen zodat luisteraars het programma binnen enkele seconden herkennen.", "str": "<span class=\"ln\" data-n=\"0\">‘Dit programma wordt gepresenteerd door SAIF Finance MBA en geproduceerd en verspreid door JustPod.</span> <span class=\"ln\" data-n=\"1\">Abonneer je om te blijven luisteren.’</span>", "mk": "Geluidslogo · Tmall Global (Alibaba)", "mh": "Tmall Global Youth Lab, geluidslogo", "mdesc": "Kort en strak, met speelse muzikale accenten die een grensoverschrijdend winkelplatform een jonger, herkenbaar geluid geven.", "mtr": "<span class=\"ln\" data-n=\"0\">‘Dit programma is een coproductie van Tmall Global Youth Lab en JustPod.’</span>", "qk": "Overgangen tussen onderdelen · Gesprekspodcast", "qin": "Begin van de Q&amp;A", "qout": "Einde van de Q&amp;A", "qdesc": "Twee overgangen die het begin en het einde van de Q&amp;A in een programma duidelijk markeren en tegelijk de vrolijke, energieke identiteit van de show behouden.", "foot": "Alle fragmenten zijn bij JustPod gemaakt voor de genoemde opdrachtgevers en worden hier gedeeld als werkvoorbeelden. De Nederlandse vertalingen zijn ter informatie."};
 const UI={en:{title:'Ruochen (Matthew) Ma | Audio portfolio',play:'Play: ',seek:'Position in ',lang:'Language',theme:'Theme',light:'Light',auto:'Auto (follow device)',dark:'Dark',album:'Audio portfolio'},
           nl:{title:'Ruochen (Matthew) Ma | Audioportfolio',play:'Afspelen: ',seek:'Positie in ',lang:'Taal',theme:'Weergave',light:'Licht',auto:'Automatisch (volgt apparaat)',dark:'Donker',album:'Audioportfolio'}};
 const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.innerHTML});
@@ -345,6 +353,22 @@ document.querySelectorAll('#themeseg button').forEach(b=>b.addEventListener('cli
 const q=new URLSearchParams(location.search).get('lang');
 setLang(location.hash==='#nl'||q==='nl'?'nl':(q==='en'?'en':(load('lang')||'en')),false);
 setTheme(load('theme')||'auto',false);
+
+// synced transcripts: highlight the line being spoken, click a line to jump there
+var TS={"rio-trailer": [0.81, 4.44, 19.86, 29.22, 37.1, 45.87, 55.98, 65.16], "tianhong-trailer": [3.48, 13.4, 17.9, 24.4], "huatai-zhangle-opening": [1.11, 5.19], "saif-sound-logo": [0.51, 8.52], "tmall-global-sound-logo": [1.5]};
+function lines(id){const v=A[id]&&A[id].views[0];const p=v&&v.wave.closest('.piece');return p?[...p.querySelectorAll('.ln')]:[]}
+function syncLines(id){const t=TS&&TS[id];if(!t)return;const a=A[id].a;const ls=lines(id);if(!ls.length)return;
+  let cur=-1;if(a.currentTime>0||!a.paused){for(let i=0;i<t.length;i++)if(a.currentTime+0.05>=t[i])cur=i}
+  ls.forEach((l,i)=>l.classList.toggle('cur',i===cur))}
+document.addEventListener('click',e=>{const l=e.target.closest('.ln');if(!l)return;const p=l.closest('.piece');if(!p)return;const id=p.dataset.id;const t=TS[id];if(!t)return;
+  const n=+l.dataset.n;const tr=get(id);const a=tr.a;const go=()=>{a.currentTime=Math.max(0,t[n]-0.05);render(id);a.play().catch(()=>{})};a.duration?go():(a.preload='auto',a.addEventListener('loadedmetadata',go,{once:true}),a.load())});
+// timing helper: open the page with ?tap, play a piece, press M at the start of each sentence
+if(/[?&]tap\b/.test(location.search)){const box=document.createElement('div');box.id='tapbox';
+  box.innerHTML='<b>Timing helper</b><div>Play a piece, press M at the start of each sentence (the first one too).</div><pre id="tapout"></pre><button type="button" id="tapcopy">Copy</button><button type="button" id="tapclear">Clear</button>';
+  document.body.appendChild(box);const marks={};const out=()=>{document.getElementById('tapout').textContent=JSON.stringify(marks,null,1)};
+  addEventListener('keydown',e=>{if(e.key!=='m'&&e.key!=='M')return;for(const id in A){const a=A[id].a;if(!a.paused){(marks[id]=marks[id]||[]).push(Math.round(a.currentTime*100)/100);out()}}});
+  document.getElementById('tapcopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(marks)).catch(()=>{})};
+  document.getElementById('tapclear').onclick=()=>{for(const k in marks)delete marks[k];out()};out()}
 
 }
 </script>
