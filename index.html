@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#151312,#f3efea);--mute:light-dark(#5c5650,#b3aca4);--line:light-dark(#e6e1db,#2d2925);--acc:light-dark(#151310,#d8f05a);--hero:light-dark(#151310,#1c1915);--pfg:light-dark(#d8f05a,#151310);--bar:light-dark(#d6cfc7,#3d3732)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#221f1b);--ink:light-dark(#151312,#f3efea);--mute:light-dark(#5c5650,#b3aca4);--line:light-dark(#e6e1db,#3a352f);--acc:light-dark(#151310,#d8f05a);--hero:#151310;--pfg:light-dark(#d8f05a,#151310);--bar:light-dark(#d6cfc7,#4d4740)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -349,7 +349,7 @@ function setLang(l,save){LANG=l==='nl'?'nl':'en';document.documentElement.lang=L
   document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;e.innerHTML=LANG==='nl'?NL[k]:EN[k]});
   document.title=UI[LANG].title;
   document.querySelectorAll('#langseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
-  labels();wordify();for(const id in A)render(id);
+  labels();wordify();applyWT();for(const id in A)render(id);
   for(const id in A){const a=A[id].a;if(!a.paused)media(id)}
   if(save){store('lang',LANG);try{history.replaceState(null,'',location.pathname+(LANG==='nl'?'#nl':''))}catch(e){}}}
 function setTheme(t,save){const r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else{delete r.dataset.theme;t='auto'}
@@ -389,7 +389,21 @@ document.addEventListener('pointerout',e=>{const w=e.target.closest&&e.target.cl
 document.addEventListener('click',e=>{const l=e.target.closest('.ln');if(!l)return;const p=l.closest('.piece');if(!p||!TL[p.dataset.id])return;const id=p.dataset.id;
   const w=e.target.closest('.w');const t=w?+w.dataset.t:TL[id][+l.dataset.n][0][0];const a=get(id).a;
   const go=()=>{a.currentTime=Math.max(0,t-0.05);render(id);a.play().catch(()=>{})};a.duration?go():(a.preload='auto',a.addEventListener('loadedmetadata',go,{once:true}),a.load())});
-wordify();
+// exact word timings from align.html (WT); Dutch follows the English when only English is set
+var WT={};
+function deriveNL(id){const en=WT[id].en,P=pieceOf(id);if(!P)return null;const enW=EN_WORDS[id];if(!enW)return null;
+  const lines=[...P.querySelectorAll('.ln')].map(l=>[...l.querySelectorAll('.w')].map(w=>w.textContent));const dur=durOf(id);
+  return lines.map((line,li)=>{const et=en[li]||[],ew=enW[li]||[];if(!et.length||et.length!==ew.length)return null;
+    const end=(en[li+1]&&en[li+1][0])?Math.min(en[li+1][0]-0.05,et[et.length-1]+0.8):Math.min(dur,et[et.length-1]+0.8);
+    let c=0;const tot=ew.reduce((a,w)=>a+w.length,0)||1,pts=ew.map((w,i)=>{const r=[c/tot,et[i]];c+=w.length;return r}).concat([[1,end]]);
+    let s2=0;const tot2=line.reduce((a,w)=>a+w.length,0)||1;
+    return line.map(w=>{const f=s2/tot2;s2+=w.length;let j=0;while(j<pts.length-2&&pts[j+1][0]<=f)j++;const A_=pts[j],B=pts[j+1],u=B[0]>A_[0]?(f-A_[0])/(B[0]-A_[0]):0;return A_[1]+u*(B[1]-A_[1])})})}
+var EN_WORDS={};
+function applyWT(){for(const id in WT){const P=pieceOf(id);if(!P)continue;
+  if(LANG==='en'&&!EN_WORDS[id])EN_WORDS[id]=[...P.querySelectorAll('.ln')].map(l=>[...l.querySelectorAll('.w')].map(w=>w.textContent));
+  const T=(WT[id][LANG])||(LANG==='nl'&&WT[id].en?deriveNL(id):null);if(!T)continue;
+  P.querySelectorAll('.ln').forEach(l=>{const n=+l.dataset.n,ws=[...l.querySelectorAll('.w')],t=T[n];if(!t||t.length!==ws.length)return;ws.forEach((w,i)=>w.dataset.t=(+t[i]).toFixed(2))})}}
+wordify();applyWT();
 // timing helper: open the page with ?tap, play a piece, press M at the start of each sentence
 if(/[?&]tap\b/.test(location.search)){const box=document.createElement('div');box.id='tapbox';
   box.innerHTML='<b>Timing helper</b><div>Play a piece, press M at the start of each sentence (the first one too).</div><pre id="tapout"></pre><button type="button" id="tapcopy">Copy</button><button type="button" id="tapclear">Clear</button>';
