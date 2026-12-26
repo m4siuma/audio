@@ -51,7 +51,7 @@ a{color:inherit}
 .feat .k{color:#ffb79c;font-size:14px;margin:0 0 6px}
 .feat h2{font-size:clamp(24px,3vw,32px)}
 .feat .wave{height:120px;margin:18px 0 10px}
-.feat .wave i{background:#5b3b2e}.feat .wave i.on{background:#ff6a3d}
+.feat .wave i{background:#5b3b2e}.feat .wave .f i,.feat .wave .h i{background:#ff6a3d}.feat .wave .ph{background:#fff}
 .feat .desc{color:#fff;margin:12px 0 0;font-size:16.5px}
 .feat .mine{color:#c9b8ae;font-size:15px}.feat .mine b{color:#fff;font-weight:600}
 .feat .en{border-left:3px solid #ff6a3d;padding-left:14px;color:#b5a59b;font-size:14.5px;margin-top:12px}.feat .en p{margin:0}.feat .lab{color:#ffb79c}
@@ -122,9 +122,16 @@ a{color:inherit}
 .play.on::before{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 5px,transparent 5px 9px,#fff 9px 14px)}
 .play:focus-visible,.wave:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .feat .play:focus-visible{outline-color:#fff}
-.wave{display:flex;align-items:center;gap:2px;cursor:pointer}
+.wave{position:relative;cursor:pointer;touch-action:manipulation}
+.wave .b{position:absolute;inset:0;display:flex;align-items:center;gap:2px;pointer-events:none}
 .wave i{flex:1;background:var(--bar);border-radius:2px;min-height:3px}
-.wave i.on{background:var(--acc)}
+.wave .f i{background:var(--acc)}
+.wave .f{clip-path:inset(0 100% 0 0)}
+.wave .h{clip-path:inset(0 100% 0 0);opacity:0;transition:opacity .15s}
+.wave .h i{background:var(--acc)}
+.wave:hover .h{opacity:.35}
+.wave .ph{position:absolute;top:-4px;bottom:-4px;left:0;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:0;pointer-events:none}
+.wave .ph.on{opacity:.9}
 .js audio{display:none}
 audio{width:100%}
 </style>
@@ -236,24 +243,37 @@ document.documentElement.classList.add('js');
 
 // one shared audio element per track id
 const A={};
+let raf=0;
+function loop(){let any=false;for(const id in A){if(!A[id].a.paused){render(id);any=true}}raf=any?requestAnimationFrame(loop):0}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='metadata';A[id]={a,views:[]};
-  a.addEventListener('timeupdate',()=>sync(id));a.addEventListener('ended',()=>{a.currentTime=0;sync(id)});
-  a.addEventListener('play',()=>{for(const k in A)if(k!==id)A[k].a.pause();sync(id)});a.addEventListener('pause',()=>sync(id))}
+  a.addEventListener('play',()=>{for(const k in A)if(k!==id)A[k].a.pause();render(id);kick()});
+  a.addEventListener('pause',()=>render(id));a.addEventListener('seeked',()=>render(id));
+  a.addEventListener('timeupdate',()=>{if(a.paused)render(id)});
+  a.addEventListener('ended',()=>{a.currentTime=0;render(id)})}
   return A[id]};
 
-function sync(id){const {a,views}=A[id];const f=a.duration?a.currentTime/a.duration:0;
-  for(const v of views){const n=Math.round(f*v.bars.length);v.bars.forEach((b,i)=>b.classList.toggle('on',i<n));
+function render(id){const {a,views}=A[id];const f=a.duration?Math.min(1,a.currentTime/a.duration):0;
+  for(const v of views){v.fill.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';
+    v.ph.style.left=(f*100).toFixed(3)+'%';v.ph.classList.toggle('on',f>0&&f<1);
     v.btn.classList.toggle('on',!a.paused);v.btn.setAttribute('aria-pressed',String(!a.paused));
-    v.t.textContent=a.paused&&!a.currentTime?fmt(D[id]):fmt(a.currentTime)+' / '+fmt(D[id])}}
+    v.wave.setAttribute('aria-valuenow',String(Math.round(a.currentTime||0)));
+    const t=a.paused&&!a.currentTime?fmt(D[id]):fmt(a.currentTime)+' / '+fmt(D[id]);if(v.t.textContent!==t)v.t.textContent=t}}
 
 function bind(id,row,wave){const tr=get(id);const peaks=P[id]||[];
-  wave.innerHTML=peaks.map(p=>'<i style="height:'+p+'%"></i>').join('');
+  const bars=peaks.map(p=>'<i style="height:'+p+'%"></i>').join('');
+  wave.innerHTML='<div class="b">'+bars+'</div><div class="b h">'+bars+'</div><div class="b f">'+bars+'</div><span class="ph"></span>';
   wave.tabIndex=0;wave.setAttribute('role','slider');wave.setAttribute('aria-label','Seek');
-  const v={btn:row.querySelector('.play'),t:row.querySelector('.t'),bars:[...wave.children]};tr.views.push(v);
+  wave.setAttribute('aria-valuemin','0');wave.setAttribute('aria-valuemax',String(D[id]));
+  const v={wave,btn:row.querySelector('.play'),t:row.querySelector('.t'),fill:wave.querySelector('.f'),hov:wave.querySelector('.h'),ph:wave.querySelector('.ph')};tr.views.push(v);
+  const warm=()=>{if(tr.a.preload!=='auto')tr.a.preload='auto'};
+  for(const el of [v.btn,wave]){el.addEventListener('pointerenter',warm);el.addEventListener('focus',warm)}
   v.btn.addEventListener('click',()=>{const a=tr.a;if(a.paused){a.play().catch(()=>{})}else a.pause()});
-  wave.addEventListener('click',e=>{const r=wave.getBoundingClientRect();const a=tr.a;const go=()=>{a.currentTime=(e.clientX-r.left)/r.width*a.duration;a.play().catch(()=>{})};a.duration?go():a.addEventListener('loadedmetadata',go,{once:true})});
-  wave.addEventListener('keydown',e=>{const a=tr.a;if(!a.duration)return;if(e.key==='ArrowRight')a.currentTime=Math.min(a.duration,a.currentTime+5);else if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-5);else return;e.preventDefault();sync(id)});
-  sync(id)}
+  const frac=e=>{const r=wave.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))};
+  wave.addEventListener('pointermove',e=>{v.hov.style.clipPath='inset(0 '+((1-frac(e))*100).toFixed(3)+'% 0 0)'});
+  wave.addEventListener('click',e=>{const a=tr.a;const x=frac(e);const go=()=>{a.currentTime=x*a.duration;render(id);a.play().catch(()=>{})};a.duration?go():(warm(),a.addEventListener('loadedmetadata',go,{once:true}),a.load())});
+  wave.addEventListener('keydown',e=>{const a=tr.a;if(!a.duration)return;if(e.key==='ArrowRight')a.currentTime=Math.min(a.duration,a.currentTime+5);else if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-5);else if(e.key===' '||e.key==='Enter'){a.paused?a.play().catch(()=>{}):a.pause()}else return;e.preventDefault();render(id)});
+  render(id)}
 
 document.querySelectorAll('.piece').forEach(p=>{
   const id=p.dataset.id;
