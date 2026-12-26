@@ -44,7 +44,7 @@ a{color:inherit}
 .bar.float .ctl{position:fixed;top:12px;right:max(max(5vw,16px),calc((100vw - 1240px)/2));z-index:60}
 .seg{transition:box-shadow .2s}.bar.float .seg{box-shadow:0 4px 18px rgba(0,0,0,.28)}
 .bar.float .ctl{transition:transform .25s ease,opacity .25s ease}
-@media(max-width:700px){.bar.float.away .ctl{transform:translateY(-80px);opacity:0;pointer-events:none}}
+@media(max-width:700px){.seg button{height:34px;min-width:40px;padding:0 10px}.hero .bar{min-height:42px}}
 .seg{display:inline-flex;background:#151310;border:1px solid rgba(243,239,233,.28);border-radius:999px;padding:3px;gap:2px}
 .seg button{min-width:44px;height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#f3efe9;font:500 14px Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .seg button:hover{background:rgba(243,239,233,.1)}
@@ -155,6 +155,7 @@ a{color:inherit}
 .wave .ph.on{opacity:.9}
 .ln{cursor:pointer}
 .piece .row .t{min-width:11ch;text-align:right}
+@media(max-width:600px){.piece .row .t{min-width:5ch}}
 
 .ln{cursor:pointer}
 .tr .w,.piece.live .tr .w{color:light-dark(#857e76,#9a938b)}
@@ -308,7 +309,7 @@ function render(id){syncLines(id);const {a,views}=A[id];const f=a.duration?Math.
     v.ph.style.left=(f*100).toFixed(3)+'%';v.ph.classList.toggle('on',f>0&&f<1);
     v.btn.classList.toggle('on',!a.paused);v.btn.setAttribute('aria-pressed',String(!a.paused));
     v.wave.setAttribute('aria-valuenow',String(Math.round(a.currentTime||0)));
-    const t=a.paused&&!a.currentTime?fmt(D[id]):fmt(a.currentTime)+' / '+fmt(D[id]);if(v.t.textContent!==t)v.t.textContent=t}}
+    const t=a.paused&&!a.currentTime?fmt(D[id]):fmt(a.currentTime)+(NARROW.matches?'':' / '+fmt(D[id]));if(v.t.textContent!==t)v.t.textContent=t}}
 
 // waveform bars as rounded SVG pills, recalculated for the actual width (finer on computers, fewer on phones)
 function drawWave(wave,peaks){const W=Math.round(wave.clientWidth),H=Math.round(wave.clientHeight);if(!W||!H||wave._w===W)return;wave._w=W;
@@ -318,6 +319,7 @@ function drawWave(wave,peaks){const W=Math.round(wave.clientWidth),H=Math.round(
     d+='M'+(x+r).toFixed(2)+' '+y.toFixed(2)+'h0a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-bw).toFixed(2)+'a'+r+' '+r+' 0 0 1 -'+r+' '+r+'h0a'+r+' '+r+' 0 0 1 -'+r+' -'+r+'v-'+(h-bw).toFixed(2)+'a'+r+' '+r+' 0 0 1 '+r+' -'+r+'z'}
   const svg='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg>';
   wave.querySelectorAll('.b').forEach(b=>b.innerHTML=svg)}
+const NARROW=matchMedia('(max-width:600px)');NARROW.addEventListener&&NARROW.addEventListener('change',()=>{for(const k in A)render(k)});
 function bind(id,row,wave){const tr=get(id);const peaks=P[id]||[];
   wave.innerHTML='<div class="b"></div><div class="b h"></div><div class="b f"></div><span class="ph"></span>';
   drawWave(wave,peaks);if(window.ResizeObserver)new ResizeObserver(()=>drawWave(wave,peaks)).observe(wave);
@@ -427,8 +429,7 @@ if(/[?&]tap\b/.test(location.search)){const box=document.createElement('div');bo
 // keep the language and theme switches in view while scrolling
 (()=>{const bar=document.getElementById('ctlbar');if(!bar)return;
   const pin=()=>bar.classList.toggle('float',bar.getBoundingClientRect().top<=12);pin();addEventListener('resize',pin);
-  // on phones, tuck them away while scrolling down and bring them back on the way up
-  let y=scrollY;addEventListener('scroll',()=>{pin();const d=scrollY-y;if(Math.abs(d)>6){bar.classList.toggle('away',d>0&&scrollY>200);y=scrollY}},{passive:true})})();
+  addEventListener('scroll',pin,{passive:true})})();
 </script>
 </body>
 </html>
