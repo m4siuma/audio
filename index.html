@@ -249,11 +249,22 @@ let raf=0;
 function loop(){let any=false;for(const id in A){if(!A[id].a.paused){render(id);any=true}}raf=any?requestAnimationFrame(loop):0}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='metadata';A[id]={a,views:[]};
-  a.addEventListener('play',()=>{for(const k in A)if(k!==id)A[k].a.pause();render(id);kick()});
+  a.addEventListener('play',()=>{for(const k in A)if(k!==id)A[k].a.pause();render(id);kick();media(id)});
   a.addEventListener('pause',()=>render(id));a.addEventListener('seeked',()=>render(id));
   a.addEventListener('timeupdate',()=>{if(a.paused)render(id)});
   a.addEventListener('ended',()=>{a.currentTime=0;render(id)})}
   return A[id]};
+
+// phone lock screen and control centre: track name, square artwork, controls
+function media(id){const ms=navigator.mediaSession;if(!ms||!window.MediaMetadata)return;
+  try{const v=A[id].views[0];const h=v&&v.btn.closest('.row').querySelector('h2,h3');const a=A[id].a;
+    ms.metadata=new MediaMetadata({title:h?h.textContent.trim():'Audio portfolio',artist:'Ruochen (Matthew) Ma',album:'Audio portfolio',
+      artwork:[{src:new URL('artwork-512.png',location.href).href,sizes:'512x512',type:'image/png'}]});
+    ms.setActionHandler('play',()=>a.play().catch(()=>{}));ms.setActionHandler('pause',()=>a.pause());
+    ms.setActionHandler('seekbackward',d=>{a.currentTime=Math.max(0,a.currentTime-(d.seekOffset||10))});
+    ms.setActionHandler('seekforward',d=>{a.currentTime=Math.min(a.duration||0,a.currentTime+(d.seekOffset||10))});
+    try{ms.setActionHandler('seekto',d=>{a.currentTime=d.seekTime})}catch(e){}
+  }catch(e){}}
 
 function render(id){const {a,views}=A[id];const f=a.duration?Math.min(1,a.currentTime/a.duration):0;
   for(const v of views){if(v.drag!=null)continue;v.fill.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';
