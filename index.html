@@ -122,7 +122,9 @@ a{color:inherit}
 .play.on::before{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 5px,transparent 5px 9px,#fff 9px 14px)}
 .play:focus-visible,.wave:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .feat .play:focus-visible{outline-color:#fff}
-.wave{position:relative;cursor:pointer;touch-action:manipulation}
+.wave{position:relative;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wave.dragging{cursor:grabbing}
+.wave.dragging .h{opacity:0}
 .wave .b{position:absolute;inset:0;display:flex;align-items:center;gap:2px;pointer-events:none}
 .wave i{flex:1;background:var(--bar);border-radius:2px;min-height:3px}
 .wave .f i{background:var(--acc)}
@@ -254,7 +256,7 @@ const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='metad
   return A[id]};
 
 function render(id){const {a,views}=A[id];const f=a.duration?Math.min(1,a.currentTime/a.duration):0;
-  for(const v of views){v.fill.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';
+  for(const v of views){if(v.drag!=null)continue;v.fill.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';
     v.ph.style.left=(f*100).toFixed(3)+'%';v.ph.classList.toggle('on',f>0&&f<1);
     v.btn.classList.toggle('on',!a.paused);v.btn.setAttribute('aria-pressed',String(!a.paused));
     v.wave.setAttribute('aria-valuenow',String(Math.round(a.currentTime||0)));
@@ -271,7 +273,12 @@ function bind(id,row,wave){const tr=get(id);const peaks=P[id]||[];
   v.btn.addEventListener('click',()=>{const a=tr.a;if(a.paused){a.play().catch(()=>{})}else a.pause()});
   const frac=e=>{const r=wave.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))};
   wave.addEventListener('pointermove',e=>{v.hov.style.clipPath='inset(0 '+((1-frac(e))*100).toFixed(3)+'% 0 0)'});
-  wave.addEventListener('click',e=>{const a=tr.a;const x=frac(e);const go=()=>{a.currentTime=x*a.duration;render(id);a.play().catch(()=>{})};a.duration?go():(warm(),a.addEventListener('loadedmetadata',go,{once:true}),a.load())});
+  const show=x=>{v.fill.style.clipPath='inset(0 '+((1-x)*100).toFixed(3)+'% 0 0)';v.ph.style.left=(x*100).toFixed(3)+'%';v.ph.classList.add('on');v.t.textContent=fmt(x*D[id])+' / '+fmt(D[id])};
+  const seek=x=>{const a=tr.a;const go=()=>{a.currentTime=x*a.duration;render(id);a.play().catch(()=>{})};a.duration?go():(warm(),a.addEventListener('loadedmetadata',go,{once:true}),a.load())};
+  wave.addEventListener('pointerdown',e=>{if(e.button!==0)return;warm();v.drag=frac(e);wave.setPointerCapture(e.pointerId);wave.classList.add('dragging');show(v.drag);e.preventDefault()});
+  wave.addEventListener('pointermove',e=>{if(v.drag!=null){v.drag=frac(e);show(v.drag)}});
+  wave.addEventListener('pointerup',e=>{if(v.drag==null)return;const x=v.drag;v.drag=null;wave.classList.remove('dragging');seek(x)});
+  wave.addEventListener('pointercancel',()=>{v.drag=null;wave.classList.remove('dragging');render(id)});
   wave.addEventListener('keydown',e=>{const a=tr.a;if(!a.duration)return;if(e.key==='ArrowRight')a.currentTime=Math.min(a.duration,a.currentTime+5);else if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-5);else if(e.key===' '||e.key==='Enter'){a.paused?a.play().catch(()=>{}):a.pause()}else return;e.preventDefault();render(id)});
   render(id)}
 
