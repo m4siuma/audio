@@ -64,6 +64,7 @@ a{color:inherit}
 button,.wave,.ln,.w,a{-webkit-tap-highlight-color:transparent}
 .bar .ctl{view-transition-name:switches}
 .totop{position:fixed;z-index:60;right:max(max(5vw,16px),calc((100vw - 1240px)/2));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:#151310;color:#f3efe9;border:1px solid rgba(243,239,233,.28);box-shadow:0 4px 18px rgba(0,0,0,.28);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;view-transition-name:totop}
+@media(min-width:821px){.totop{right:max(12px,calc((max(max(5vw,16px),calc((100vw - 1240px)/2)) - 46px)/2))}}
 .totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
 .totop:hover{background:#26221d}.totop:active{background:#d8f05a;color:#151310}
 .totop:focus-visible{outline:2px solid #d8f05a;outline-offset:2px}
