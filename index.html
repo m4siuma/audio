@@ -44,9 +44,12 @@ a{color:inherit}
 .hero .nm em{font-weight:300}
 .hero .ap{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(36px,5.5vw,56px);line-height:1.05;margin:0}
 .hero .who{font-size:18px;margin:14px 0 0;max-width:34ch}
-.hero .contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
-.hero .contact a{text-decoration-thickness:1.5px;text-underline-offset:3px}
-@media(max-width:600px){.hero .contact{flex-direction:column;gap:0}.hero .contact a{padding-block:10px;align-self:flex-start}}
+.hero .contact{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 32px}
+.hero .contact div{display:flex;flex-direction:column;gap:2px}
+.hero .contact .lb{font-size:13px;font-weight:500;opacity:.7}
+.hero .contact a{font-size:15.5px;text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.hero .contact a:hover,.hero .contact a:focus-visible{text-decoration:underline}
+@media(max-width:600px){.hero .contact{gap:8px 28px}.hero .contact a{padding-block:6px}}
 .feat{background:#160d08;color:#fff;border-radius:6px;padding:clamp(18px,2.5vw,28px)}
 .feat .k{color:#ffb79c;font-size:14px;margin:0 0 6px}
 .feat h2{font-size:clamp(24px,3vw,32px)}
@@ -66,8 +69,8 @@ a{color:inherit}
       <p class="ap">Audio portfolio</p>
       <p class="who">A selection of trailers and sound identities from my three years as a sound designer at JustPod, Shanghai, one of China's leading podcast and digital audio companies <span style="white-space:nowrap">(2021 to 2024).</span></p>
       <div class="contact">
-        <a href="mailto:m4siuma@gmail.com">m4siuma@gmail.com</a>
-        <a href="https://www.linkedin.com/in/ruochen-matthew-ma">linkedin.com/in/ruochen-matthew-ma</a>
+        <div><span class="lb">Email</span><a href="mailto:m4siuma@gmail.com">m4siuma@gmail.com</a></div>
+        <div><span class="lb">LinkedIn</span><a href="https://www.linkedin.com/in/ruochen-matthew-ma">ruochen-matthew-ma ↗</a></div>
       </div>
       </div>
     </div>
