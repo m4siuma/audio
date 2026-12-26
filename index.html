@@ -366,7 +366,7 @@ var TL={"rio-trailer": [[[0.81, 1.08], [2.82, 2.94], [3.3, 3.87]], [[4.44, 5.13]
 function wordify(){if(!TL)return;
   document.querySelectorAll('.piece').forEach(p=>{const L=TL[p.dataset.id];if(!L)return;
     p.querySelectorAll('.ln').forEach(ln=>{const n=+ln.dataset.n,seg=L[n];if(!seg)return;
-      if(!ln.querySelector('.w')){const words=ln.textContent.split(/(\s+)/);ln.textContent='';
+      if(!ln.querySelector('.w')){const words=ln.textContent.split(/(\s+)/).flatMap(w=>/^\W?([A-Z]-)+[A-Z]\W*$/.test(w)?w.match(/\W?[A-Z]-?\W*/g):[w]);ln.textContent='';
         for(const w of words){if(!w)continue;if(/^\s+$/.test(w)){ln.appendChild(document.createTextNode(w));continue}const sp=document.createElement('span');sp.className='w';sp.textContent=w;ln.appendChild(sp)}}
       const ws=[...ln.querySelectorAll('.w')],lens=ws.map(w=>w.textContent.length),tot=lens.reduce((x,y)=>x+y,0)||1;
       const dur=seg.reduce((x,[s,e])=>x+e-s,0);let acc=0;
@@ -389,20 +389,13 @@ document.addEventListener('pointerout',e=>{const w=e.target.closest&&e.target.cl
 document.addEventListener('click',e=>{const l=e.target.closest('.ln');if(!l)return;const p=l.closest('.piece');if(!p||!TL[p.dataset.id])return;const id=p.dataset.id;
   const w=e.target.closest('.w');const t=w?+w.dataset.t:TL[id][+l.dataset.n][0][0];const a=get(id).a;
   const go=()=>{a.currentTime=Math.max(0,t-0.05);render(id);a.play().catch(()=>{})};a.duration?go():(a.preload='auto',a.addEventListener('loadedmetadata',go,{once:true}),a.load())});
-// exact word timings from align.html (WT); Dutch follows the English when only English is set
+// phrase timings from the alignment editor: WT[id][lang][line] = [[start,end] per phrase]; CH = words per phrase
 var WT={};
-function deriveNL(id){const en=WT[id].en,P=pieceOf(id);if(!P)return null;const enW=EN_WORDS[id];if(!enW)return null;
-  const lines=[...P.querySelectorAll('.ln')].map(l=>[...l.querySelectorAll('.w')].map(w=>w.textContent));const dur=durOf(id);
-  return lines.map((line,li)=>{const et=en[li]||[],ew=enW[li]||[];if(!et.length||et.length!==ew.length)return null;
-    const end=(en[li+1]&&en[li+1][0])?Math.min(en[li+1][0]-0.05,et[et.length-1]+0.8):Math.min(dur,et[et.length-1]+0.8);
-    let c=0;const tot=ew.reduce((a,w)=>a+w.length,0)||1,pts=ew.map((w,i)=>{const r=[c/tot,et[i]];c+=w.length;return r}).concat([[1,end]]);
-    let s2=0;const tot2=line.reduce((a,w)=>a+w.length,0)||1;
-    return line.map(w=>{const f=s2/tot2;s2+=w.length;let j=0;while(j<pts.length-2&&pts[j+1][0]<=f)j++;const A_=pts[j],B=pts[j+1],u=B[0]>A_[0]?(f-A_[0])/(B[0]-A_[0]):0;return A_[1]+u*(B[1]-A_[1])})})}
-var EN_WORDS={};
-function applyWT(){for(const id in WT){const P=pieceOf(id);if(!P)continue;
-  if(LANG==='en'&&!EN_WORDS[id])EN_WORDS[id]=[...P.querySelectorAll('.ln')].map(l=>[...l.querySelectorAll('.w')].map(w=>w.textContent));
-  const T=(WT[id][LANG])||(LANG==='nl'&&WT[id].en?deriveNL(id):null);if(!T)continue;
-  P.querySelectorAll('.ln').forEach(l=>{const n=+l.dataset.n,ws=[...l.querySelectorAll('.w')],t=T[n];if(!t||t.length!==ws.length)return;ws.forEach((w,i)=>w.dataset.t=(+t[i]).toFixed(2))})}}
+var CH={"rio-trailer":{"en":[[1,1,1,1,1,3],[3,5,8],[6,8],[4,6],[7,5,5],[6,6],[7,3],[3,7]],"nl":[[1,1,1,1,1,3],[3,3,7],[7,7],[4,7],[7,5,5],[7,7],[8,3],[3,8]]},"tianhong-trailer":{"en":[[6,8,9],[7,7],[4,4,5,4],[5,7,8]],"nl":[[9,7,8],[5,6],[4,4,9,5],[5,8,8]]},"huatai-zhangle-opening":{"en":[[3],[5,7,5,3]],"nl":[[3],[5,2,4,6,7]]},"saif-sound-logo":{"en":[[8,5],[4]],"nl":[[7,7],[6]]},"tmall-global-sound-logo":{"en":[[5,6]],"nl":[[6,6]]}};
+function applyWT(){if(!WT)return;for(const id in WT){const P=pieceOf(id),T=WT[id][LANG],C=CH[id]&&CH[id][LANG];if(!P||!T||!C)continue;
+  P.querySelectorAll('.ln').forEach(l=>{const n=+l.dataset.n,ws=[...l.querySelectorAll('.w')],t=T[n],c=C[n];if(!t||!c||c.reduce((a,x)=>a+x,0)!==ws.length)return;
+    let i=0;c.forEach((cnt,ci)=>{const g=ws.slice(i,i+cnt),[s0,e0]=t[ci],L=g.map(w=>w.textContent.length),tot=L.reduce((a,x)=>a+x,0)||1;let acc=0;
+      g.forEach((w,j)=>{w.dataset.t=(s0+acc/tot*(e0-s0)).toFixed(2);acc+=L[j]});i+=cnt})})}}
 wordify();applyWT();
 // timing helper: open the page with ?tap, play a piece, press M at the start of each sentence
 if(/[?&]tap\b/.test(location.search)){const box=document.createElement('div');box.id='tapbox';
