@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://m4siuma.github.io/audio/">
 <meta property="og:title" content="Ruochen (Matthew) Ma, audio portfolio">
 <meta property="og:description" content="Trailers, sound logos and show openings made as a sound designer at JustPod, Shanghai (2021 to 2024), with English transcripts.">
-<meta property="og:image" content="https://m4siuma.github.io/audio/preview-hd.png">
+<meta property="og:image" content="https://m4siuma.github.io/audio/preview-v2.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
 <meta property="og:image:alt" content="Ruochen (Matthew) Ma, audio portfolio, with a waveform of the RIOTALK show trailer">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#151312,#f3efea);--mute:light-dark(#5c5650,#b3aca4);--line:light-dark(#e6e1db,#2d2925);--acc:light-dark(#f2541b,#ff6a3d);--hero:light-dark(#f2541b,#c9431a);--bar:light-dark(#d6cfc7,#3d3732)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#151312,#f3efea);--mute:light-dark(#5c5650,#b3aca4);--line:light-dark(#e6e1db,#2d2925);--acc:light-dark(#151310,#d8f05a);--hero:light-dark(#d8f05a,#cfe64e);--pfg:light-dark(#d8f05a,#151310);--bar:light-dark(#d6cfc7,#3d3732)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -37,7 +37,7 @@ a{color:inherit}
 <body>
 
 <style>
-.hero{background:var(--hero);color:#160d08}
+.hero{background:var(--hero);color:#151310}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero .wrap>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:40px;align-self:stretch}
 .hero .nm{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(48px,6.6vw,72px);line-height:.92}
@@ -50,14 +50,14 @@ a{color:inherit}
 .hero .contact a{font-size:15.5px;text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .hero .contact a:hover,.hero .contact a:focus-visible{text-decoration:underline}
 @media(max-width:600px){.hero .contact{gap:8px 28px}.hero .contact a{padding-block:6px}}
-.feat{background:#160d08;color:#fff;border-radius:6px;padding:clamp(18px,2.5vw,28px)}
-.feat .k{color:#ffb79c;font-size:14px;margin:0 0 6px}
+.feat{background:#151310;color:#fff;border-radius:6px;padding:clamp(18px,2.5vw,28px)}
+.feat .k{color:#d8f05a;font-size:14px;margin:0 0 6px}
 .feat h2{font-size:clamp(24px,3vw,32px)}
 .feat .wave{height:120px;margin:18px 0 10px}
-.feat .wave i{background:#5b3b2e}.feat .wave .f i,.feat .wave .h i{background:#ff6a3d}.feat .wave .ph{background:#fff}
+.feat .wave i{background:#4a453e}.feat .wave .f i,.feat .wave .h i{background:#d8f05a}.feat .wave .ph{background:#fff}
 .feat .desc{color:#fff;margin:12px 0 0;font-size:16.5px}
-.feat .mine{color:#c9b8ae;font-size:15px}.feat .mine b{color:#fff;font-weight:600}
-.feat .en{border-left:3px solid #ff6a3d;padding-left:14px;color:#b5a59b;font-size:14.5px;margin-top:12px}.feat .en p{margin:0}.feat .lab{color:#ffb79c}
+.feat .mine{color:#b3aca4;font-size:15px}.feat .mine b{color:#fff;font-weight:600}
+.feat .en{border-left:3px solid #d8f05a;padding-left:14px;color:#b3aca4;font-size:14.5px;margin-top:12px}.feat .en p{margin:0}.feat .lab{color:#d8f05a}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:821px){.hero .wrap>div:first-child{padding-block:clamp(18px,2.5vw,28px)}.hero .nm{margin-top:.08em}}
 </style>
@@ -120,9 +120,9 @@ a{color:inherit}
 .tr .zh{color:var(--mute);font-size:14.5px}
 .lab{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px!important}
 .play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);cursor:pointer;display:grid;place-items:center;padding:0}
-.feat .play{background:#ff6a3d}
-.play::before{content:"";width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
-.play.on::before{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 5px,transparent 5px 9px,#fff 9px 14px)}
+.feat .play{background:#d8f05a;--pfg:#151310}
+.play::before{content:"";width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--pfg);margin-left:4px}
+.play.on::before{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,var(--pfg) 0 5px,transparent 5px 9px,var(--pfg) 9px 14px)}
 .play:focus-visible,.wave:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .feat .play:focus-visible{outline-color:#fff}
 .wave{position:relative;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
