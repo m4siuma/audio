@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruochen (Matthew) Ma | Audio portfolio</title>
-<meta name="claude:search" content="A one-page audio portfolio of podcast trailers and sound logos made for brand and finance clients. Visitors press play on each piece and read a short English description and translation beside a waveform player. Bold orange header with large waveforms, clean white sections below. Also known as a sound design showreel or audio CV.">
+<meta name="claude:search" content="A one-page audio portfolio of podcast trailers and sound logos made for brand and finance clients. Visitors press play on each piece, scrub the waveform and read a short description and translation, in English or Dutch. Dark header with lime accents, white sections below, with switches for language and light or dark mode. Also known as a sound design showreel or audio CV.">
 <meta name="description" content="Trailers, sound logos and show openings by Ruochen (Matthew) Ma, made as a sound designer at JustPod, Shanghai (2021 to 2024), with English transcripts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://m4siuma.github.io/audio/">
@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="1254">
 <meta property="og:image:alt" content="Ruochen (Matthew) Ma, audio portfolio, with a waveform of the RIOTALK show trailer">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,6 +39,13 @@ a{color:inherit}
 
 <style>
 .hero{background:var(--hero);color:#f3efe9}
+.hero .bar{max-width:1240px;margin:0 auto clamp(18px,2.5vw,28px);display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;border:1px solid rgba(243,239,233,.28);border-radius:999px;padding:3px;gap:2px}
+.seg button{min-width:44px;height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#f3efe9;font:500 14px Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.seg button:hover{background:rgba(243,239,233,.1)}
+.seg button[aria-pressed=true]{background:#d8f05a;color:#151310}
+.seg button:focus-visible{outline:2px solid #d8f05a;outline-offset:2px}
+.seg svg{display:block}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero .wrap>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:40px;align-self:stretch}
 .hero .nm{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(48px,6.6vw,72px);line-height:.92}
@@ -62,26 +70,30 @@ a{color:inherit}
 @media(min-width:821px){.hero .wrap>div:first-child{padding-block:clamp(18px,2.5vw,28px)}.hero .nm{margin-top:.08em}}
 </style>
 <header class="band hero">
+  <div class="bar">
+    <div class="seg" role="group" id="langseg" aria-label="Language"><button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button><button type="button" id="lang-nl" data-lang="nl" aria-pressed="false">NL</button></div>
+    <div class="seg" role="group" id="themeseg" aria-label="Theme"><button type="button" id="th-light" data-theme-set="light" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" id="th-auto" data-theme-set="auto" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button><button type="button" id="th-dark" data-theme-set="dark" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button></div>
+  </div>
   <div class="wrap">
     <div>
       <h1 class="nm">Ruochen<br><em>(Matthew)</em> Ma</h1>
       <div class="lo">
-      <p class="ap">Audio portfolio</p>
-      <p class="who">A selection of trailers and sound identities from my three years as a sound designer at JustPod, Shanghai, one of China's leading podcast and digital audio companies <span style="white-space:nowrap">(2021 to 2024).</span></p>
+      <p class="ap" data-i="ap">Audio portfolio</p>
+      <p class="who" data-i="who">A selection of trailers and sound identities from my three years as a sound designer at JustPod, Shanghai, one of China's leading podcast and digital audio companies <span style="white-space:nowrap">(2021 to 2024).</span></p>
       <div class="contact">
-        <div><span class="lb">Email</span><a href="mailto:m4siuma@gmail.com">m4siuma@gmail.com</a></div>
+        <div><span class="lb" data-i="lbmail">Email</span><a href="mailto:m4siuma@gmail.com">m4siuma@gmail.com</a></div>
         <div><span class="lb">LinkedIn</span><a href="https://www.linkedin.com/in/ruochen-matthew-ma">ruochen-matthew-ma ↗</a></div>
       </div>
       </div>
     </div>
     <article class="feat piece" data-id="rio-trailer">
-      <p class="k">Featured · Brand podcast trailer · RIO</p>
-      <div class="row"><button class="play" type="button" aria-label="Play RIOTALK trailer"></button><h2>RIOTALK, show trailer</h2><span class="t mono"></span></div>
+      <p class="k" data-i="fk">Featured · Brand podcast trailer · RIO</p>
+      <div class="row"><button class="play" type="button"></button><h2 data-i="fh">RIOTALK, show trailer</h2><span class="t mono"></span></div>
       <div class="wave"></div>
       <audio controls preload="metadata" src="audio/rio-trailer.mp3"></audio>
-      <p class="desc">Launch trailer for RIOTALK, a conversation podcast presented by the cocktail brand RIO. Upbeat and high-energy: the musical arrangement and sound design carry the show's "be real" message and make it feel like part of the brand.</p>
-      <p class="desc mine"><b>My part:</b> sound design and audio production</p>
-      <div class="en"><p class="lab">Transcript, English translation</p><p>"Real. What is real?<br>Anxious or relaxed, giving up or pushing yourself: none of that is who we really are. In the routine of everyday life, do you still remember your own real moment?<br>Hi, this is RIOTALK, welcome to RIO's cyber living room, a talk podcast about life right now, presented by RIO Cocktail and produced and distributed by JustPod. In each episode a guest shares a real moment from their life. There's no fixed definition of real here, only honest expression. Real, be real: real is the answer you give yourself."</p></div>
+      <p class="desc" data-i="fdesc">Launch trailer for RIOTALK, a conversation podcast presented by the cocktail brand RIO. Upbeat and high-energy: the musical arrangement and sound design carry the show's "be real" message and make it feel like part of the brand.</p>
+      <p class="desc mine" data-i="mine"><b>My part:</b> sound design and audio production</p>
+      <div class="en"><p class="lab" data-i="lab">Transcript, English translation</p><p data-i="rio">"Real. What is real?<br>Anxious or relaxed, giving up or pushing yourself: none of that is who we really are. In the routine of everyday life, do you still remember your own real moment?<br>Hi, this is RIOTALK, welcome to RIO's cyber living room, a talk podcast about life right now, presented by RIO Cocktail and produced and distributed by JustPod. In each episode a guest shares a real moment from their life. There's no fixed definition of real here, only honest expression. Real, be real: real is the answer you give yourself."</p></div>
     </article>
   </div>
 </header>
@@ -93,7 +105,7 @@ a{color:inherit}
 .note strong{color:var(--ink)}
 </style>
 <section class="band note" style="padding-block:22px">
-  <div class="wrap"><p><strong>All pieces are in Mandarin.</strong> Each comes with an English translation of the words, so you can follow along while listening for the music, pacing and how the sound carries each brand.</p></div>
+  <div class="wrap"><p data-i="note"><strong>All pieces are in Mandarin.</strong> Each comes with an English translation of the words, so you can follow along while listening for the music, pacing and how the sound carries each brand.</p></div>
 </section>
 
 <style>
@@ -143,81 +155,81 @@ audio{width:100%}
 <main>
 <section class="band sec">
   <div class="wrap">
-    <h2>More work</h2>
-    <p class="lead">A suspense-led finance trailer, then the openings, sound logos and transitions that make a show recognisable before anyone says a word.</p>
+    <h2 data-i="more">More work</h2>
+    <p class="lead" data-i="lead">A suspense-led finance trailer, then the openings, sound logos and transitions that make a show recognisable before anyone says a word.</p>
     <div class="grid">
       <article class="card piece" data-id="tianhong-trailer">
         <div class="l">
-          <p class="k">Finance podcast trailer (excerpt) · Tianhong Asset Management</p>
-          <div class="row"><button class="play" type="button" aria-label="Play Tianhong trailer"></button><h3>Hindsight and the golden decade</h3><span class="t mono"></span></div>
+          <p class="k" data-i="tk">Finance podcast trailer (excerpt) · Tianhong Asset Management</p>
+          <div class="row"><button class="play" type="button"></button><h3 data-i="th">Hindsight and the golden decade</h3><span class="t mono"></span></div>
           <div class="wave"></div>
-          <p class="part"><b>My part:</b> sound design and audio production</p>
+          <p class="part" data-i="mine"><b>My part:</b> sound design and audio production</p>
         </div>
         <div class="r">
-          <p>Suspense-led trailer for an investing show. Atmospheric music and a steadily building sound design add tension to the story, so a message about long-term investing lands as drama rather than a lecture.</p>
+          <p data-i="tdesc">Suspense-led trailer for an investing show. Atmospheric music and a steadily building sound design add tension to the story, so a message about long-term investing lands as drama rather than a lecture.</p>
           <div class="tr">
-          <p class="lab">Transcript, English translation</p>
-          <p>"For a market like the US, the decade everyone agrees was its most prosperous ran from the early 1990s to the early 2000s. But what did that golden decade feel like to the people living through it? The Asian financial crisis, the Russian financial crisis, a hedge fund giant collapsing, the Nasdaq bubble bursting. If you lived through it, what you saw was nowhere near as calm as it looks in the rear-view mirror…"</p>
+          <p class="lab" data-i="lab">Transcript, English translation</p>
+          <p data-i="ttr">"For a market like the US, the decade everyone agrees was its most prosperous ran from the early 1990s to the early 2000s. But what did that golden decade feel like to the people living through it? The Asian financial crisis, the Russian financial crisis, a hedge fund giant collapsing, the Nasdaq bubble bursting. If you lived through it, what you saw was nowhere near as calm as it looks in the rear-view mirror…"</p>
         </div>
         </div>
       </article>
       <article class="card piece" data-id="huatai-zhangle-opening">
         <div class="l">
-          <p class="k">Daily news show opening · Huatai Securities</p>
-          <div class="row"><button class="play" type="button" aria-label="Play Zhangle opening"></button><h3>Zhangle Morning Briefing, opening</h3><span class="t mono"></span></div>
+          <p class="k" data-i="hk">Daily news show opening · Huatai Securities</p>
+          <div class="row"><button class="play" type="button"></button><h3>Zhangle Morning Briefing, opening</h3><span class="t mono"></span></div>
           <div class="wave"></div>
-          <p class="part"><b>My part:</b> sound design and audio production</p>
+          <p class="part" data-i="mine"><b>My part:</b> sound design and audio production</p>
         </div>
         <div class="r">
-          <p>Opening for a ten-minute financial news show released before the market opens every trading day. Finance-themed music and tailored sound design give each episode a polished, confident start.</p>
+          <p data-i="hdesc">Opening for a ten-minute financial news show released before the market opens every trading day. Finance-themed music and tailored sound design give each episode a polished, confident start.</p>
           <div class="tr">
-          <p class="lab">Transcript, English translation</p>
-          <p>"Zhangle Morning Briefing. From Wall Street to Central, before the market opens every trading day, ten minutes of the freshest, hard-hitting financial news."</p>
+          <p class="lab" data-i="lab">Transcript, English translation</p>
+          <p data-i="htr">"Zhangle Morning Briefing. From Wall Street to Central, before the market opens every trading day, ten minutes of the freshest, hard-hitting financial news."</p>
         </div>
         </div>
       </article>
       <article class="card piece" data-id="saif-sound-logo">
         <div class="l">
-          <p class="k">Sound logo · SAIF Finance MBA, Shanghai Jiao Tong University</p>
-          <div class="row"><button class="play" type="button" aria-label="Play SAIF sound logo"></button><h3>SAIF Finance MBA, sound logo</h3><span class="t mono"></span></div>
+          <p class="k" data-i="sk">Sound logo · SAIF Finance MBA, Shanghai Jiao Tong University</p>
+          <div class="row"><button class="play" type="button"></button><h3 data-i="sh">SAIF Finance MBA, sound logo</h3><span class="t mono"></span></div>
           <div class="wave"></div>
-          <p class="part"><b>My part:</b> sound design and audio production</p>
+          <p class="part" data-i="mine"><b>My part:</b> sound design and audio production</p>
         </div>
         <div class="r">
-          <p>A clean, polished sound in a corporate-finance register, built so listeners recognise the programme within seconds.</p>
+          <p data-i="sdesc">A clean, polished sound in a corporate-finance register, built so listeners recognise the programme within seconds.</p>
           <div class="tr">
-          <p class="lab">Transcript, English translation</p>
-          <p>"This programme is presented by SAIF Finance MBA, produced and distributed by JustPod. Subscribe to keep listening."</p>
+          <p class="lab" data-i="lab">Transcript, English translation</p>
+          <p data-i="str">"This programme is presented by SAIF Finance MBA, produced and distributed by JustPod. Subscribe to keep listening."</p>
         </div>
         </div>
       </article>
       <article class="card piece" data-id="tmall-global-sound-logo">
         <div class="l">
-          <p class="k">Sound logo · Tmall Global (Alibaba)</p>
-          <div class="row"><button class="play" type="button" aria-label="Play Tmall Global sound logo"></button><h3>Tmall Global Youth Lab, sound logo</h3><span class="t mono"></span></div>
+          <p class="k" data-i="mk">Sound logo · Tmall Global (Alibaba)</p>
+          <div class="row"><button class="play" type="button"></button><h3 data-i="mh">Tmall Global Youth Lab, sound logo</h3><span class="t mono"></span></div>
           <div class="wave"></div>
-          <p class="part"><b>My part:</b> sound design and audio production</p>
+          <p class="part" data-i="mine"><b>My part:</b> sound design and audio production</p>
         </div>
         <div class="r">
-          <p>Short and clean, with playful musical touches that give a cross-border shopping brand a younger, recognisable sound.</p>
+          <p data-i="mdesc">Short and clean, with playful musical touches that give a cross-border shopping brand a younger, recognisable sound.</p>
           <div class="tr">
-          <p class="lab">Transcript, English translation</p>
-          <p>"This programme is co-produced by Tmall Global Youth Lab and JustPod."</p>
+          <p class="lab" data-i="lab">Transcript, English translation</p>
+          <p data-i="mtr">"This programme is co-produced by Tmall Global Youth Lab and JustPod."</p>
         </div>
         </div>
       </article>
       <article class="card piece" data-id="rio-qa-in">
         <div class="l">
-          <p class="k">Segment transitions · Talk podcast</p>
-          <div class="row"><button class="play" type="button" aria-label="Play Q and A transition in"></button><h3>Into the Q&amp;A</h3><span class="t mono"></span></div>
+          <p class="k" data-i="qk">Segment transitions · Talk podcast</p>
+          <div class="row"><button class="play" type="button"></button><h3 data-i="qin">Into the Q&amp;A</h3><span class="t mono"></span></div>
           <div class="wave"></div>
-          <div class="row" data-sub="rio-qa-out"><button class="play" type="button" aria-label="Play Q and A transition out"></button><h3>Out of the Q&amp;A</h3><span class="t mono"></span></div>
+          <div class="row" data-sub="rio-qa-out"><button class="play" type="button"></button><h3 data-i="qout">Out of the Q&amp;A</h3><span class="t mono"></span></div>
           <div class="wave" data-sub="rio-qa-out"></div>
           <audio controls preload="metadata" src="audio/rio-qa-out.mp3" data-sub="rio-qa-out"></audio>
-          <p class="part"><b>My part:</b> sound design and audio production</p>
+          <p class="part" data-i="mine"><b>My part:</b> sound design and audio production</p>
         </div>
         <div class="r">
-          <p>A pair of transitions that clearly mark the start and end of a show's Q&amp;A segment while keeping its upbeat, energetic identity.</p>
+          <p data-i="qdesc">A pair of transitions that clearly mark the start and end of a show's Q&amp;A segment while keeping its upbeat, energetic identity.</p>
         </div>
       </article>
     </div>
@@ -230,11 +242,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 footer p{margin:0;max-width:70ch}
 </style>
 <footer class="band" style="padding-block:28px">
-  <div class="wrap"><p>All pieces were produced at JustPod for the clients named and are shared here as work samples. English translations are provided for reference.</p></div>
+  <div class="wrap"><p data-i="foot">All pieces were produced at JustPod for the clients named and are shared here as work samples. English translations are provided for reference.</p></div>
 </footer>
 
 <script>
 {
+let LANG='en';
 const P={"huatai-zhangle-opening":[6,6,8,10,13,13,16,19,19,20,23,41,44,38,41,41,42,40,41,36,42,84,82,53,35,87,43,13,14,13,72,80,68,73,58,58,93,100,77,49,25,29,66,70,82,78,61,66,61,61,12,67,90,72,59,81,57,75,62,68,17,59,78,76,81,60,49,56,67,73,62,16,30,34,37,39,43,39,40,40,36,35,29,26,21,17,11,11,7,6,6,6,6,6,6,6],
 "rio-qa-in":[6,6,38,94,82,46,6,6,6,6,6,6,34,49,74,80,43,50,74,27,26,78,68,85,95,59,39,22,74,95,59,22,37,46,74,80,63,17,50,61,81,86,57,78,89,43,43,45,15,6,6,6,6,53,57,37,71,91,49,31,40,22,60,74,100,65,36,42,36,93,85,48,19,76,82,84,57,14,6,28,74,81,81,52,6,6,6,6,6,6,6,6,6,6,6,6],
 "rio-qa-out":[6,6,6,64,94,52,57,83,82,84,87,61,13,99,69,44,42,42,100,69,45,68,99,52,58,78,18,11,72,87,86,54,79,95,38,8,14,11,12,52,23,33,36,50,35,30,58,98,60,20,66,99,58,48,44,25,21,41,51,31,79,29,18,15,15,15,16,10,12,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],
@@ -261,7 +274,7 @@ const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='metad
 // phone lock screen and control centre: track name, square artwork, controls
 function media(id){const ms=navigator.mediaSession;if(!ms||!window.MediaMetadata)return;
   try{const v=A[id].views[0];const h=v&&v.btn.closest('.row').querySelector('h2,h3');const a=A[id].a;
-    ms.metadata=new MediaMetadata({title:h?h.textContent.trim():'Audio portfolio',artist:'Ruochen (Matthew) Ma',album:'Audio portfolio',
+    ms.metadata=new MediaMetadata({title:h?h.textContent.trim():'Audio portfolio',artist:'Ruochen (Matthew) Ma',album:UI[LANG].album,
       artwork:[{src:new URL('artwork-512.png',location.href).href,sizes:'512x512',type:'image/png'}]});
     ms.setActionHandler('play',()=>a.play().catch(()=>{}));ms.setActionHandler('pause',()=>a.pause());
     ms.setActionHandler('seekbackward',d=>{a.currentTime=Math.max(0,a.currentTime-(d.seekOffset||10))});
@@ -301,6 +314,34 @@ document.querySelectorAll('.piece').forEach(p=>{
   const rows=[...p.querySelectorAll('.row')],waves=[...p.querySelectorAll('.wave')];
   rows.forEach((r,i)=>bind(r.dataset.sub||id,r,waves[i]));
 });
+// language and theme controls
+const NL={"ap": "Audioportfolio", "who": "Een selectie trailers en audio-identiteiten uit mijn drie jaar als sounddesigner bij JustPod in Shanghai, een van de toonaangevende Chinese bedrijven in podcasts en digitale audio <span style=\"white-space:nowrap\">(2021 tot 2024).</span>", "lbmail": "E-mail", "fk": "Uitgelicht · Trailer voor een branded podcast · RIO", "fh": "RIOTALK, trailer", "fdesc": "Lanceringstrailer voor RIOTALK, een gesprekspodcast van cocktailmerk RIO. Vrolijk en energiek: het muzikale arrangement en het sounddesign dragen de ‘be real’-boodschap van de show uit en laten die voelen als een deel van het merk.", "mine": "<b>Mijn rol:</b> sounddesign en audioproductie", "lab": "Transcript, Nederlandse vertaling", "rio": "‘Real. Wat is echt?<br>Gespannen of ontspannen, opgeven of doorzetten: niets daarvan is wie we werkelijk zijn. Weet je in de sleur van alledag nog wat jouw eigen real moment was?<br>Hoi, dit is RIOTALK, welkom in de cyberhuiskamer van RIO Cocktail, een gesprekspodcast over het leven van nu, gepresenteerd door RIO Cocktail en geproduceerd en verspreid door JustPod. In elke aflevering deelt een gast een real moment uit zijn of haar leven. Er is hier geen vaste definitie van real, alleen eerlijke expressie. Real, be real: real is het antwoord dat je jezelf geeft.’", "note": "<strong>Alle fragmenten zijn in het Mandarijn.</strong> Bij elk fragment staat een Nederlandse vertaling van de tekst, zodat je kunt meelezen terwijl je luistert naar de muziek, het tempo en hoe het geluid elk merk uitdraagt.", "more": "Meer werk", "lead": "Een spannende financiële trailer, gevolgd door de openingen, geluidslogo's en overgangen die een programma herkenbaar maken nog voordat er een woord is gezegd.", "tk": "Trailer voor een financiële podcast (fragment) · Tianhong Asset Management", "th": "Het gouden decennium, achteraf bekeken", "tdesc": "Spannende trailer voor een beleggingspodcast. Sfeervolle muziek en een geleidelijk opbouwend sounddesign voegen spanning toe aan het verhaal, zodat een boodschap over beleggen op de lange termijn overkomt als drama in plaats van als een les.", "ttr": "‘Voor een markt als de Verenigde Staten loopt het decennium dat algemeen als uitzonderlijk welvarend geldt van begin jaren negentig tot begin jaren 2000. Maar hoe beleefden de mensen die toen leefden dat gouden decennium? De Aziatische financiële crisis, de Russische financiële crisis, een hedgefondsgigant die met veel geraas ten onder ging, het barsten van de Nasdaq-zeepbel. Wie in die tijd leefde, zag lang niet zo’n kalm beeld als wanneer je er nu in de achteruitkijkspiegel naar kijkt…’", "hk": "Opening van een dagelijks nieuwsprogramma · Huatai Securities", "hdesc": "Opening van een financieel nieuwsprogramma van tien minuten dat elke handelsdag vóór de opening van de beurs verschijnt. Muziek met een financieel karakter en sounddesign op maat geven elke aflevering een verzorgde, zelfverzekerde start.", "htr": "‘Zhangle Morning Briefing. Van Wall Street tot Central: elke handelsdag, vóór de beurs opengaat, brengen we je in tien minuten het meest actuele en inhoudelijke financiële nieuws.’", "sk": "Geluidslogo · SAIF Finance MBA, Shanghai Jiao Tong University", "sh": "SAIF Finance MBA, geluidslogo", "sdesc": "Een strak, verzorgd geluid in een zakelijk-financieel register, ontworpen zodat luisteraars het programma binnen enkele seconden herkennen.", "str": "‘Dit programma wordt gepresenteerd door SAIF Finance MBA en geproduceerd en verspreid door JustPod. Abonneer je om te blijven luisteren.’", "mk": "Geluidslogo · Tmall Global (Alibaba)", "mh": "Tmall Global Youth Lab, geluidslogo", "mdesc": "Kort en strak, met speelse muzikale accenten die een grensoverschrijdend winkelplatform een jonger, herkenbaar geluid geven.", "mtr": "‘Dit programma is een coproductie van Tmall Global Youth Lab en JustPod.’", "qk": "Overgangen tussen onderdelen · Gesprekspodcast", "qin": "Begin van de Q&amp;A", "qout": "Einde van de Q&amp;A", "qdesc": "Twee overgangen die het begin en het einde van de Q&amp;A in een programma duidelijk markeren en tegelijk de vrolijke, energieke identiteit van de show behouden.", "foot": "Alle fragmenten zijn bij JustPod gemaakt voor de genoemde opdrachtgevers en worden hier gedeeld als werkvoorbeelden. De Nederlandse vertalingen zijn ter informatie."};
+const UI={en:{title:'Ruochen (Matthew) Ma | Audio portfolio',play:'Play: ',seek:'Position in ',lang:'Language',theme:'Theme',light:'Light',auto:'Auto (follow device)',dark:'Dark',album:'Audio portfolio'},
+          nl:{title:'Ruochen (Matthew) Ma | Audioportfolio',play:'Afspelen: ',seek:'Positie in ',lang:'Taal',theme:'Weergave',light:'Licht',auto:'Automatisch (volgt apparaat)',dark:'Donker',album:'Audioportfolio'}};
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.innerHTML});
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function labels(){const u=UI[LANG];
+  document.querySelectorAll('.row').forEach(r=>{const b=r.querySelector('.play'),h=r.querySelector('h2,h3');if(b&&h)b.setAttribute('aria-label',u.play+h.textContent.trim())});
+  document.querySelectorAll('.piece').forEach(p=>{const rows=[...p.querySelectorAll('.row')],ws=[...p.querySelectorAll('.wave')];ws.forEach((w,i)=>{const h=rows[i]&&rows[i].querySelector('h2,h3');if(h)w.setAttribute('aria-label',u.seek+h.textContent.trim())})});
+  document.getElementById('langseg').setAttribute('aria-label',u.lang);document.getElementById('themeseg').setAttribute('aria-label',u.theme);
+  for(const t of ['light','auto','dark']){const b=document.getElementById('th-'+t);b.setAttribute('aria-label',u[t]);b.title=u[t]}}
+function setLang(l,save){LANG=l==='nl'?'nl':'en';document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;e.innerHTML=LANG==='nl'?NL[k]:EN[k]});
+  document.title=UI[LANG].title;
+  document.querySelectorAll('#langseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  labels();
+  for(const id in A){const a=A[id].a;if(!a.paused)media(id)}
+  if(save){store('lang',LANG);try{history.replaceState(null,'',location.pathname+(LANG==='nl'?'#nl':''))}catch(e){}}}
+function setTheme(t,save){const r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else{delete r.dataset.theme;t='auto'}
+  document.querySelectorAll('#themeseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));
+  if(save)store('theme',t)}
+document.querySelectorAll('#langseg button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+document.querySelectorAll('#themeseg button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet,true)));
+const q=new URLSearchParams(location.search).get('lang');
+setLang(location.hash==='#nl'||q==='nl'?'nl':(q==='en'?'en':(load('lang')||'en')),false);
+setTheme(load('theme')||'auto',false);
+
 }
 </script>
 </body>
