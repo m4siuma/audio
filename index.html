@@ -19,9 +19,9 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nr-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2'),url(fonts/archivo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format('woff2'),url(fonts/archivo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2'),url(fonts/archivo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2'),url(fonts/archivo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2'),url(fonts/dm-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-latin-500-normal.woff2) format('woff2'),url(fonts/dm-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/nr-normal.woff2) format('woff2-variations'),url(fonts/nr-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/nr-italic.woff2) format('woff2-variations'),url(fonts/nr-italic.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <style>
 :root{color-scheme:light dark;--bg:var(--ld1);--ink:var(--ld2);--mute:var(--ld3);--line:var(--ld4);--acc:var(--ld5);--hero:#151310;--pfg:var(--ld6);--bar:var(--ld7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -110,7 +110,7 @@ button,.wave,.ln,.w,a{-webkit-tap-highlight-color:transparent}
       <p class="k" data-i="fk">Featured · Brand podcast trailer · RIO</p>
       <div class="row"><button class="play" type="button"></button><h2 data-i="fh">RIOTALK, show trailer</h2><span class="t mono"></span></div>
       <div class="wave"></div>
-      <audio controls preload="metadata" src="audio/rio-trailer.mp3"></audio>
+      <audio controls preload="none" src="audio/rio-trailer.mp3"></audio>
       <p class="desc" data-i="fdesc">Launch trailer for RIOTALK, a conversation podcast presented by the cocktail brand RIO. Upbeat and high-energy: the musical arrangement and sound design carry the show's "be real" message and make it feel like part of the brand.</p>
       <p class="desc mine" data-i="mine"><b>My part:</b> sound design and audio production</p>
       <div class="en"><p class="lab" data-i="lab">Transcript, English translation</p><p data-i="rio"><span class="ln" data-n="0">"R-E-A-L, real. What is real?</span><br><span class="ln" data-n="1">Anxious or relaxed, giving up or pushing yourself: none of that is who we really are.</span> <span class="ln" data-n="2">In the routine of everyday life, do you still remember your own real moment?</span><br><span class="ln" data-n="3">Hi, this is RIOTALK, welcome to RIO's cyber living room.</span> <span class="ln" data-n="4">This is a talk podcast about life right now, presented by RIO Cocktail and produced and distributed by JustPod.</span> <span class="ln" data-n="5">In each episode a guest shares a real moment from their life.</span> <span class="ln" data-n="6">There's no fixed definition of real here, only honest expression.</span> <span class="ln" data-n="7">Real, be real: real is the answer you give yourself."</span></p></div>
@@ -270,7 +270,7 @@ audio{width:100%}
           <div class="wave"></div>
           <div class="row" data-sub="rio-qa-out"><button class="play" type="button"></button><h3 data-i="qout">Out of the Q&amp;A</h3><span class="t mono"></span></div>
           <div class="wave" data-sub="rio-qa-out"></div>
-          <audio controls preload="metadata" src="audio/rio-qa-out.mp3" data-sub="rio-qa-out"></audio>
+          <audio controls preload="none" src="audio/rio-qa-out.mp3" data-sub="rio-qa-out"></audio>
           <p class="part" data-i="mine"><b>My part:</b> sound design and audio production</p>
         </div>
         <div class="r">
@@ -307,7 +307,7 @@ const A={};
 let raf=0;
 function loop(){let any=false;for(const id in A){if(!A[id].a.paused){render(id);any=true}}raf=any?requestAnimationFrame(loop):0}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='metadata';A[id]={a,views:[]};
+const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='none';A[id]={a,views:[]};
   a.addEventListener('play',()=>{for(const k in A)if(k!==id)A[k].a.pause();render(id);kick();media(id)});
   a.addEventListener('pause',()=>render(id));a.addEventListener('seeked',()=>render(id));
   a.addEventListener('timeupdate',()=>{if(a.paused)render(id)});
