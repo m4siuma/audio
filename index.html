@@ -57,6 +57,11 @@ a{color:inherit}
 .seg.still .ind{transition:none}
 @media(prefers-reduced-motion:reduce){.seg .ind,.seg.slide button{transition:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+button,.wave,.ln,.w,a{-webkit-tap-highlight-color:transparent}
+.bar .ctl{view-transition-name:switches}
+::view-transition-group(switches){animation:none}
+::view-transition-old(switches){display:none}
+::view-transition-new(switches){animation:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero .wrap>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:40px;align-self:stretch}
 .hero .nm{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(48px,6.6vw,72px);line-height:.92}
@@ -168,6 +173,7 @@ a{color:inherit}
 .piece.live .tr .w{color:light-dark(#c2bbb3,#9a938b)}
 .tr .w.hv,.piece.live .tr .w.hv{color:light-dark(#6b645c,#c4d88a)}
 .tr .w.on,.piece.live .tr .w.on{color:light-dark(#151310,#d8f05a)}
+.feat .en .w{color:light-dark(#857e76,#b3aca4)}
 .feat.live .en .w{color:light-dark(#c2bbb3,#7d766e)}
 .tr{--woff:light-dark(#c2bbb3,#9a938b);--won:light-dark(#151310,#d8f05a)}
 .feat .en{--woff:light-dark(#c2bbb3,#7d766e);--won:light-dark(#151310,#d8f05a)}
