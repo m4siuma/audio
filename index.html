@@ -42,9 +42,9 @@ a{color:inherit}
 .hero .bar{max-width:1240px;margin:0 auto clamp(18px,2.5vw,28px);display:flex;justify-content:flex-end;min-height:46px}
 .bar .ctl{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
 .bar.float .ctl{position:fixed;top:12px;right:max(max(5vw,16px),calc((100vw - 1240px)/2));z-index:60}
-.bar.float .seg{box-shadow:0 4px 18px rgba(0,0,0,.28)}
+.seg{transition:box-shadow .2s}.bar.float .seg{box-shadow:0 4px 18px rgba(0,0,0,.28)}
 .bar.float .ctl{transition:transform .25s ease,opacity .25s ease}
-@media(max-width:700px){.bar.float.away .ctl{transform:translateY(-80px);opacity:0;pointer-events:none}.bar.float .seg button{height:34px;min-width:40px}}
+@media(max-width:700px){.bar.float.away .ctl{transform:translateY(-80px);opacity:0;pointer-events:none}}
 .seg{display:inline-flex;background:#151310;border:1px solid rgba(243,239,233,.28);border-radius:999px;padding:3px;gap:2px}
 .seg button{min-width:44px;height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#f3efe9;font:500 14px Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .seg button:hover{background:rgba(243,239,233,.1)}
@@ -67,7 +67,7 @@ a{color:inherit}
 .feat .k{color:#d8f05a;font-size:14px;margin:0 0 6px}
 .feat h2{font-size:clamp(24px,3vw,32px)}
 .feat .wave{height:120px;margin:18px 0 10px}
-.feat .wave i{background:#4a453e}.feat .wave .f i,.feat .wave .h i{background:#d8f05a}.feat .wave .ph{background:#fff}
+.feat .wave .b{color:#4a453e}.feat .wave .b.f,.feat .wave .b.h{color:#d8f05a}.feat .wave .ph{background:#fff}
 .feat .desc{color:#fff;margin:12px 0 0;font-size:16.5px}
 .feat .mine{color:#b3aca4;font-size:15px}.feat .mine b{color:#fff;font-weight:600}
 .feat .en{border-left:3px solid #d8f05a;padding-left:14px;color:#b3aca4;font-size:14.5px;margin-top:12px}.feat .en p{margin:0}.feat .lab{color:#d8f05a}
@@ -145,23 +145,25 @@ a{color:inherit}
 .wave{position:relative;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .wave.dragging{cursor:grabbing}
 .wave.dragging .h{opacity:0}
-.wave .b{position:absolute;inset:0;display:flex;align-items:center;gap:2px;pointer-events:none}
-.wave i{flex:1;background:var(--bar);border-radius:2px;min-height:3px}
-.wave .f i{background:var(--acc)}
+.wave .b{position:absolute;inset:0;pointer-events:none;color:var(--bar)}
+.wave .b svg{display:block;width:100%;height:100%;overflow:visible}
+.wave .b.f,.wave .b.h{color:var(--acc)}
 .wave .f{clip-path:inset(0 100% 0 0)}
 .wave .h{clip-path:inset(0 100% 0 0);opacity:0;transition:opacity .15s}
-.wave .h i{background:var(--acc)}
 .wave:hover .h{opacity:.35}
 .wave .ph{position:absolute;top:-4px;bottom:-4px;left:0;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:0;pointer-events:none}
 .wave .ph.on{opacity:.9}
 .ln{cursor:pointer}
 .piece .row .t{min-width:11ch;text-align:right}
-.w{transition:color .12s}
-.w:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+.ln{cursor:pointer}
 .tr .w,.piece.live .tr .w{color:light-dark(#857e76,#9a938b)}
 .tr .w.hv,.piece.live .tr .w.hv{color:light-dark(#4a453f,#c4d88a)}
 .tr .w.on,.piece.live .tr .w.on{color:light-dark(#151310,#d8f05a)}
 .feat.live .en .w{color:#7d766e}
+.tr{--woff:light-dark(#857e76,#9a938b);--won:light-dark(#151310,#d8f05a)}
+.feat .en{--woff:#7d766e;--won:#d8f05a}
+.w.cur{color:transparent!important;background:linear-gradient(90deg,var(--won) calc(var(--p,0)*100% - 8%),var(--woff) calc(var(--p,0)*100% + 8%));-webkit-background-clip:text;background-clip:text}
 .feat .en .w.hv,.feat.live .en .w.hv{color:#b9c97a}
 .feat .en .w.on,.feat.live .en .w.on{color:#d8f05a}
 .wave.hx .h{opacity:.35}
@@ -272,13 +274,7 @@ footer p{margin:0;max-width:70ch}
 <script>
 {
 let LANG='en';
-const P={"huatai-zhangle-opening":[6,6,8,10,13,13,16,19,19,20,23,41,44,38,41,41,42,40,41,36,42,84,82,53,35,87,43,13,14,13,72,80,68,73,58,58,93,100,77,49,25,29,66,70,82,78,61,66,61,61,12,67,90,72,59,81,57,75,62,68,17,59,78,76,81,60,49,56,67,73,62,16,30,34,37,39,43,39,40,40,36,35,29,26,21,17,11,11,7,6,6,6,6,6,6,6],
-"rio-qa-in":[6,6,38,94,82,46,6,6,6,6,6,6,34,49,74,80,43,50,74,27,26,78,68,85,95,59,39,22,74,95,59,22,37,46,74,80,63,17,50,61,81,86,57,78,89,43,43,45,15,6,6,6,6,53,57,37,71,91,49,31,40,22,60,74,100,65,36,42,36,93,85,48,19,76,82,84,57,14,6,28,74,81,81,52,6,6,6,6,6,6,6,6,6,6,6,6],
-"rio-qa-out":[6,6,6,64,94,52,57,83,82,84,87,61,13,99,69,44,42,42,100,69,45,68,99,52,58,78,18,11,72,87,86,54,79,95,38,8,14,11,12,52,23,33,36,50,35,30,58,98,60,20,66,99,58,48,44,25,21,41,51,31,79,29,18,15,15,15,16,10,12,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],
-"rio-trailer":[6,18,6,10,72,7,64,66,9,66,6,70,38,23,74,53,28,36,7,9,16,40,29,98,67,62,62,36,76,75,41,65,55,55,61,65,53,20,24,20,11,6,16,77,86,50,85,89,71,75,27,76,91,89,79,84,100,90,80,82,91,66,94,83,85,91,83,89,95,75,84,35,82,86,82,67,70,75,31,25,81,86,20,82,72,71,31,32,29,19,6,6,6,6,6,6],
-"saif-sound-logo":[6,6,6,34,67,77,69,70,59,73,54,37,85,96,93,78,84,78,78,75,91,90,87,65,66,43,33,57,84,88,47,64,86,93,68,42,25,30,91,99,76,73,69,83,36,35,25,23,23,24,87,78,54,84,71,79,67,72,78,100,66,34,30,26,25,25,23,20,19,15,14,14,14,14,15,14,13,11,9,8,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],
-"tianhong-trailer":[6,6,6,8,9,12,15,16,20,36,73,86,57,95,70,72,71,66,76,91,85,72,56,85,71,81,67,57,59,77,82,58,95,73,63,72,55,55,62,45,52,93,67,91,79,92,71,76,77,78,58,69,84,93,74,65,95,73,78,74,77,100,93,67,81,89,86,52,55,95,79,73,92,52,61,68,37,48,32,19,34,27,14,24,14,7,17,8,7,6,6,6,6,6,6,6],
-"tmall-global-sound-logo":[6,6,6,6,6,6,6,6,6,6,6,6,18,22,20,30,22,13,22,34,31,39,33,35,34,36,44,24,26,22,35,30,17,19,30,41,16,77,97,100,22,71,77,28,90,93,64,72,51,64,75,67,59,85,60,72,48,35,18,60,50,92,64,44,83,32,33,17,53,84,57,83,34,55,62,34,16,17,18,19,40,16,18,24,46,24,31,52,50,56,50,52,48,24,6,6]};
+const P={"huatai-zhangle-opening":[4,8,12,10,15,16,21,22,20,22,22,25,24,25,26,36,31,28,32,38,28,33,35,45,58,52,51,45,49,49,47,47,53,52,50,48,51,46,47,46,44,42,52,70,90,79,78,80,55,73,48,38,85,89,74,31,23,22,26,23,21,23,20,82,78,80,81,77,66,77,81,74,52,66,74,97,79,100,91,83,81,75,40,39,33,42,38,38,75,86,78,68,84,80,76,81,67,76,80,74,71,75,74,60,21,23,20,87,78,78,82,67,64,74,77,70,74,62,19,79,76,60,78,82,77,42,17,71,64,73,78,72,79,74,72,75,60,68,69,52,73,53,77,80,84,77,85,31,22,34,37,44,48,37,38,50,51,45,50,46,46,45,47,43,51,45,47,42,41,48,44,37,34,39,34,32,29,24,28,22,18,20,22,17,14,11,8,8,7,8,6,6,5,5,4,4,4,4,4,4],"rio-qa-in":[4,4,4,4,4,46,90,100,99,79,65,51,31,7,4,4,4,4,4,4,4,4,4,4,4,4,75,79,44,76,84,88,82,76,52,43,65,82,85,69,44,29,25,69,74,74,83,73,92,99,95,75,75,56,50,48,42,31,83,90,97,90,72,68,64,38,17,13,79,70,41,73,91,84,76,74,58,34,23,53,74,66,68,78,90,91,96,88,66,57,93,98,97,67,49,52,45,53,55,45,31,18,11,6,4,4,4,4,4,4,74,80,48,92,79,58,34,92,87,94,75,59,53,37,49,61,53,35,40,80,75,58,94,98,99,79,72,56,45,48,51,40,29,94,88,99,93,62,66,41,33,42,87,97,78,78,90,96,85,59,36,25,15,9,9,45,62,79,80,80,78,78,78,75,36,13,9,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],"rio-qa-out":[4,4,4,4,4,5,5,89,93,94,62,54,44,56,69,72,73,72,72,72,71,72,97,83,46,23,17,89,100,88,69,57,44,43,43,43,43,88,92,91,58,57,54,53,42,88,94,85,54,52,53,65,95,83,42,25,20,20,44,70,70,77,75,75,74,62,45,88,95,88,63,54,21,17,21,29,26,26,22,21,24,34,77,63,32,26,51,58,47,40,65,60,50,47,46,40,31,86,90,86,67,53,26,34,47,87,94,92,65,69,28,71,76,52,41,38,34,36,33,30,69,61,50,36,74,88,72,47,29,30,30,34,21,30,22,28,26,27,31,22,18,23,22,23,17,16,12,11,12,12,10,9,9,10,9,8,8,7,6,6,5,5,5,5,5,4,4,4,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],"rio-trailer":[4,16,33,8,7,7,11,22,67,73,29,17,57,56,11,68,72,10,21,65,73,7,7,46,71,31,32,31,7,61,69,68,43,13,30,33,31,29,12,13,15,12,15,30,33,32,53,14,100,62,62,68,16,85,32,79,49,48,22,83,71,56,83,24,24,78,50,57,69,58,60,71,41,72,52,66,61,24,25,26,29,24,24,22,16,11,10,8,27,34,91,77,77,75,23,76,80,72,72,70,59,73,77,63,33,27,56,51,77,71,80,73,72,73,73,73,68,77,78,83,72,77,49,75,78,76,78,57,55,71,79,72,74,68,72,67,66,79,73,68,74,73,77,66,65,54,69,64,36,34,61,74,66,71,68,62,37,77,62,69,66,92,37,41,39,29,77,73,45,68,71,24,25,78,45,76,61,66,82,30,33,34,37,32,31,31,25,14,9,8,6,5,4,4,4,4,4,4,4,4],"saif-sound-logo":[4,4,4,4,4,4,49,29,30,69,69,67,56,62,70,63,49,44,71,65,57,56,46,42,34,92,66,88,74,75,80,76,82,84,80,66,82,74,64,72,61,76,77,77,92,69,78,77,52,71,66,67,65,30,31,39,44,37,100,74,50,84,86,46,34,51,80,80,82,96,90,56,67,55,34,33,18,41,32,30,93,83,74,70,69,66,69,68,73,74,75,68,38,37,41,36,27,27,29,25,19,38,31,29,85,75,78,70,63,53,71,70,71,64,66,76,67,61,57,71,64,73,68,71,88,78,50,38,40,38,36,36,30,32,30,30,30,28,27,27,25,25,26,23,22,21,19,20,20,20,20,20,19,18,19,18,18,17,18,17,16,16,16,15,14,13,12,11,10,10,9,9,8,8,9,9,8,8,8,8,8,7,7,7,6,6,5,5,4,4,4,4,4,4,4,4,4,4,4,4],"tianhong-trailer":[4,4,7,7,9,10,11,15,14,15,14,17,17,21,19,19,24,21,43,40,31,38,79,57,74,47,71,75,97,81,55,60,74,72,65,52,66,72,69,79,83,49,27,86,77,75,73,45,86,74,61,79,67,85,57,61,64,54,31,72,86,65,72,70,85,65,40,98,75,70,89,63,63,61,66,65,57,67,41,67,55,43,42,59,48,95,70,78,58,99,80,52,94,91,65,86,79,64,63,72,66,65,80,69,56,54,52,58,65,56,99,73,77,57,47,44,84,89,68,70,57,54,86,77,60,69,68,83,86,90,76,70,65,65,82,91,88,80,81,71,50,45,43,67,78,87,88,53,73,70,100,77,55,58,69,49,80,59,38,46,54,49,34,32,49,18,27,33,45,32,35,22,21,42,28,20,24,17,13,28,20,17,11,19,9,11,6,5,5,4,4,4,4,4,4,4,4,4,4,4],"tmall-global-sound-logo":[4,4,4,4,4,4,4,4,4,4,4,5,5,5,6,6,6,7,7,10,9,10,10,11,11,10,27,25,26,26,25,29,31,29,26,29,20,29,30,28,37,37,38,31,47,50,35,40,38,39,35,38,45,31,53,44,27,30,29,39,26,27,30,49,30,25,49,23,29,25,24,29,57,51,27,22,22,78,55,81,81,72,84,56,22,19,67,74,66,55,20,48,79,86,63,86,76,30,71,58,51,55,36,70,62,58,59,54,48,48,78,68,62,50,47,57,75,60,23,27,52,22,26,62,62,58,34,84,100,79,48,39,33,93,76,52,27,28,39,49,20,37,27,68,76,60,49,59,83,69,39,41,61,52,70,63,33,49,30,21,24,24,25,25,23,28,35,55,21,21,24,24,25,26,29,26,61,28,31,35,35,63,41,56,42,56,57,41,44,45,46,46,46,31,25,14,5,4,4,4]};
 const D={"rio-trailer":74,"tianhong-trailer":37,"huatai-zhangle-opening":16,"saif-sound-logo":17,"tmall-global-sound-logo":12,"rio-qa-in":7,"rio-qa-out":9};
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 document.documentElement.classList.add('js');
@@ -313,9 +309,17 @@ function render(id){syncLines(id);const {a,views}=A[id];const f=a.duration?Math.
     v.wave.setAttribute('aria-valuenow',String(Math.round(a.currentTime||0)));
     const t=a.paused&&!a.currentTime?fmt(D[id]):fmt(a.currentTime)+' / '+fmt(D[id]);if(v.t.textContent!==t)v.t.textContent=t}}
 
+// waveform bars as rounded SVG pills, recalculated for the actual width (finer on computers, fewer on phones)
+function drawWave(wave,peaks){const W=Math.round(wave.clientWidth),H=Math.round(wave.clientHeight);if(!W||!H||wave._w===W)return;wave._w=W;
+  const N=Math.max(48,Math.min(peaks.length,Math.round(W/(W>=520?3:2.6)))),step=W/N,bw=Math.max(1.5,Math.min(3,step*0.58)),r=bw/2;let d='';
+  for(let i=0;i<N;i++){const a=Math.floor(i*peaks.length/N),b=Math.max(a+1,Math.floor((i+1)*peaks.length/N));let m=0;for(let k=a;k<b;k++)m=Math.max(m,peaks[k]);
+    const h=Math.max(bw,m/100*H),x=i*step+(step-bw)/2,y=(H-h)/2;
+    d+='M'+(x+r).toFixed(2)+' '+y.toFixed(2)+'h0a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-bw).toFixed(2)+'a'+r+' '+r+' 0 0 1 -'+r+' '+r+'h0a'+r+' '+r+' 0 0 1 -'+r+' -'+r+'v-'+(h-bw).toFixed(2)+'a'+r+' '+r+' 0 0 1 '+r+' -'+r+'z'}
+  const svg='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg>';
+  wave.querySelectorAll('.b').forEach(b=>b.innerHTML=svg)}
 function bind(id,row,wave){const tr=get(id);const peaks=P[id]||[];
-  const bars=peaks.map(p=>'<i style="height:'+p+'%"></i>').join('');
-  wave.innerHTML='<div class="b">'+bars+'</div><div class="b h">'+bars+'</div><div class="b f">'+bars+'</div><span class="ph"></span>';
+  wave.innerHTML='<div class="b"></div><div class="b h"></div><div class="b f"></div><span class="ph"></span>';
+  drawWave(wave,peaks);if(window.ResizeObserver)new ResizeObserver(()=>drawWave(wave,peaks)).observe(wave);
   wave.tabIndex=0;wave.setAttribute('role','slider');wave.setAttribute('aria-label','Seek');
   wave.setAttribute('aria-valuemin','0');wave.setAttribute('aria-valuemax',String(D[id]));
   const v={wave,btn:row.querySelector('.play'),t:row.querySelector('.t'),fill:wave.querySelector('.f'),hov:wave.querySelector('.h'),ph:wave.querySelector('.ph')};tr.views.push(v);
@@ -375,13 +379,15 @@ function wordify(){if(!TL)return;
         for(const w of words){if(!w)continue;if(/^\s+$/.test(w)){ln.appendChild(document.createTextNode(w));continue}const sp=document.createElement('span');sp.className='w';sp.textContent=w;ln.appendChild(sp)}}
       const ws=[...ln.querySelectorAll('.w')],lens=ws.map(w=>w.textContent.length),tot=lens.reduce((x,y)=>x+y,0)||1;
       const dur=seg.reduce((x,[s,e])=>x+e-s,0);let acc=0;
-      ws.forEach((w,i)=>{let pos=acc/tot*dur;acc+=lens[i];let t=seg[0][0];
-        for(const [s,e] of seg){if(pos<=e-s){t=s+pos;break}pos-=e-s;t=e}
-        w.dataset.t=t.toFixed(2)})})})}
+      const at=pos=>{let t=seg[0][0];for(const [s,e] of seg){if(pos<=e-s)return s+pos;pos-=e-s;t=e}return t};
+      ws.forEach((w,i)=>{const t0=at(acc/tot*dur);acc+=lens[i];w.dataset.t=t0.toFixed(2);w.dataset.e=Math.max(t0+0.05,at(acc/tot*dur)).toFixed(2)})})})}
 function pieceOf(id){const v=A[id]&&A[id].views[0];return v?v.wave.closest('.piece'):null}
 function syncLines(id){if(!TL||!TL[id])return;const a=A[id].a,p=pieceOf(id);if(!p)return;
   const live=a.currentTime>0||!a.paused;p.classList.toggle('live',live);
-  const t=a.currentTime+0.04;p.querySelectorAll('.w').forEach(w=>w.classList.toggle('on',live&&+w.dataset.t<=t))}
+  const t=a.currentTime;p.querySelectorAll('.w').forEach(w=>{const s=+w.dataset.t,e=+w.dataset.e||s+0.2;
+    if(live&&t>=e){w.classList.add('on');w.classList.remove('cur')}
+    else if(live&&t>=s){w.classList.remove('on');w.classList.add('cur');w.style.setProperty('--p',((t-s)/(e-s)*1.16-0.08).toFixed(3))}
+    else{w.classList.remove('on','cur')}})}
 function hoverWords(id,t){const p=pieceOf(id);if(!p)return;p.querySelectorAll('.w').forEach(w=>w.classList.toggle('hv',t!=null&&+w.dataset.t<=t))}
 const durOf=id=>A[id].a.duration||D[id];
 for(const id in A){const v=A[id].views[0];if(!v||!TL[id])continue;
@@ -400,7 +406,7 @@ var CH={"rio-trailer":{"en":[[1,1,1,1,1,3],[3,5,8],[6,8],[4,6],[7,5,5],[6,6],[7,
 function applyWT(){if(!WT)return;for(const id in WT){const P=pieceOf(id),T=WT[id][LANG],C=CH[id]&&CH[id][LANG];if(!P||!T||!C)continue;
   P.querySelectorAll('.ln').forEach(l=>{const n=+l.dataset.n,ws=[...l.querySelectorAll('.w')],t=T[n],c=C[n];if(!t||!c||c.reduce((a,x)=>a+x,0)!==ws.length)return;
     let i=0;c.forEach((cnt,ci)=>{const g=ws.slice(i,i+cnt),[s0,e0]=t[ci],L=g.map(w=>w.textContent.length),tot=L.reduce((a,x)=>a+x,0)||1;let acc=0;
-      g.forEach((w,j)=>{w.dataset.t=(s0+acc/tot*(e0-s0)).toFixed(2);acc+=L[j]});i+=cnt})})}}
+      g.forEach((w,j)=>{w.dataset.t=(s0+acc/tot*(e0-s0)).toFixed(2);acc+=L[j];w.dataset.e=(s0+acc/tot*(e0-s0)).toFixed(3)});i+=cnt})})}}
 wordify();applyWT();
 // timing helper: open the page with ?tap, play a piece, press M at the start of each sentence
 if(/[?&]tap\b/.test(location.search)){const box=document.createElement('div');box.id='tapbox';
@@ -413,10 +419,10 @@ if(/[?&]tap\b/.test(location.search)){const box=document.createElement('div');bo
 }
 
 // keep the language and theme switches in view while scrolling
-(()=>{const bar=document.getElementById('ctlbar');if(!bar||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(([e])=>bar.classList.toggle('float',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-12px 0px 0px 0px'}).observe(bar);
+(()=>{const bar=document.getElementById('ctlbar');if(!bar)return;
+  const pin=()=>bar.classList.toggle('float',bar.getBoundingClientRect().top<=12);pin();addEventListener('resize',pin);
   // on phones, tuck them away while scrolling down and bring them back on the way up
-  let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)>6){bar.classList.toggle('away',d>0&&scrollY>200);y=scrollY}},{passive:true})})();
+  let y=scrollY;addEventListener('scroll',()=>{pin();const d=scrollY-y;if(Math.abs(d)>6){bar.classList.toggle('away',d>0&&scrollY>200);y=scrollY}},{passive:true})})();
 </script>
 </body>
 </html>
