@@ -319,12 +319,22 @@ document.documentElement.classList.add('js');
 // one shared audio element per track id
 const A={};
 let raf=0;
+// smooth clock: browsers briefly freeze currentTime just after playback starts while it syncs with the speakers.
+// The tracker runs on its own clock and eases towards the real position; it only holds for real buffering.
+function pos(id){const x=A[id],a=x.a,c=a.currentTime,n=performance.now(),dt=Math.min(0.1,(n-(x.n||n))/1000);
+  const jump=x.c==null||c<x.c-0.01||c-x.c>0.35;if(c>x.c)x.run=true;x.n=n;x.c=c;
+  if(a.paused||jump)return x.p=c;
+  if(!x.run)return x.p;
+  const lead=x.p-c;if(lead<-0.35)return x.p=c;
+  if(lead<0.6)x.p+=dt*Math.max(0.75,Math.min(1.25,1-lead*2));
+  return x.p=Math.min(x.p,a.duration||x.p)}
 function loop(){let any=false;for(const id in A){if(!A[id].a.paused){render(id);any=true}}raf=any?requestAnimationFrame(loop):0}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 const get=id=>{if(!A[id]){const a=new Audio('audio/'+id+'.mp3');a.preload='none';A[id]={a,views:[]};
   a.addEventListener('play',()=>{for(const k in A)if(k!==id)A[k].a.pause();render(id);kick();media(id)});
   a.addEventListener('pause',()=>render(id));a.addEventListener('seeked',()=>render(id));
   a.addEventListener('timeupdate',()=>{if(a.paused)render(id)});
+  a.addEventListener('playing',()=>{A[id].run=true});for(const e of ['waiting','pause'])a.addEventListener(e,()=>{A[id].run=false});
   a.addEventListener('ended',()=>{a.currentTime=0;render(id)})}
   return A[id]};
 
@@ -339,7 +349,7 @@ function media(id){const ms=navigator.mediaSession;if(!ms||!window.MediaMetadata
     try{ms.setActionHandler('seekto',d=>{a.currentTime=d.seekTime})}catch(e){}
   }catch(e){}}
 
-function render(id){syncLines(id);const {a,views}=A[id];const f=a.duration?Math.min(1,a.currentTime/a.duration):0;
+function render(id){const {a,views}=A[id],now=pos(id);syncLines(id,now);const f=a.duration?Math.min(1,now/a.duration):0;
   for(const v of views){if(v.drag!=null)continue;v.fill.style.clipPath='inset(0 '+((1-f)*100).toFixed(3)+'% 0 0)';
     v.ph.style.left=(f*100).toFixed(3)+'%';v.ph.classList.toggle('on',f>0&&f<1);
     v.btn.classList.toggle('on',!a.paused);v.rs.classList.toggle('on',a.currentTime>0||!a.paused);v.btn.setAttribute('aria-pressed',String(!a.paused));
@@ -437,9 +447,9 @@ function wordify(){if(!TL)return;
       const at=pos=>{let t=seg[0][0];for(const [s,e] of seg){if(pos<=e-s)return s+pos;pos-=e-s;t=e}return t};
       ws.forEach((w,i)=>{const t0=at(acc/tot*dur);acc+=lens[i];w.dataset.t=t0.toFixed(2);w.dataset.e=Math.max(t0+0.05,at(acc/tot*dur)).toFixed(2)})})})}
 function pieceOf(id){const v=A[id]&&A[id].views[0];return v?v.wave.closest('.piece'):null}
-function syncLines(id){if(!TL||!TL[id])return;const a=A[id].a,p=pieceOf(id);if(!p)return;
+function syncLines(id,t){if(!TL||!TL[id])return;const a=A[id].a,p=pieceOf(id);if(!p)return;
   const live=a.currentTime>0||!a.paused;p.classList.toggle('live',live);
-  const t=a.currentTime;p.querySelectorAll('.w').forEach(w=>{const s=+w.dataset.t,e=+w.dataset.e||s+0.2;
+  p.querySelectorAll('.w').forEach(w=>{const s=+w.dataset.t,e=+w.dataset.e||s+0.2;
     if(live&&t>=e){w.classList.add('on');w.classList.remove('cur')}
     else if(live&&t>=s){w.classList.remove('on');w.classList.add('cur');w.style.setProperty('--p',((t-s)/(e-s)*1.16-0.08).toFixed(3))}
     else{w.classList.remove('on','cur')}})}
